@@ -3,27 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>SPPS Arena — Stone Paper Pencil Scissors Online 1v1 &amp; World Chat</title>
-  <meta name="description" content="Play Stone Paper Pencil Scissors free online at SPPS Arena! Instant Quick Match, private 1v1 rooms, live World Chat, and Robot AI practice.">
-  <meta name="keywords" content="stone paper pencil scissors, spps arena, stone paper pencil scissors online, multiplayer hand game">
+  <title>Muttayi Arcade — Stone Paper Pencil Scissors &amp; Make a Word Online</title>
+  <meta name="description" content="Play Stone Paper Pencil Scissors (1v1 &amp; Robot) and Make a Word (2-5 players word chain multiplayer) free online at Muttayi Arcade with live World Chat!">
+  <meta name="keywords" content="muttayi arcade, stone paper pencil scissors, make a word game, word chain multiplayer, online mini games">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SPPS Arena — Stone Paper Pencil Scissors Online">
-  <meta property="og:description" content="Instant Quick Match 1v1, private 5-letter rooms, World Chat, and Robot AI. First to 5 wins!">
+  <meta property="og:title" content="Muttayi Arcade — Online Multiplayer Mini-Games">
+  <meta property="og:description" content="Play Stone Paper Pencil Scissors 1v1 or Make a Word (2-5 players) with friends online and chat worldwide at Muttayi Arcade!">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "VideoGame",
-    "name": "SPPS Arena — Stone Paper Pencil Scissors",
-    "description": "Free online multiplayer Stone Paper Pencil Scissors game with Quick Match, private rooms, World Chat, and Robot practice.",
-    "genre": ["Casual", "Multiplayer", "Strategy"],
+    "name": "Muttayi Arcade",
+    "alternateName": "Stone Paper Pencil Scissors & Make a Word",
+    "description": "Free online multiplayer Stone Paper Pencil Scissors and Make a Word (2-5 players word chain) games with live World Chat.",
+    "genre": ["Casual", "Multiplayer", "Word Game"],
     "playMode": ["SinglePlayer", "MultiPlayer"],
     "applicationCategory": "Game",
     "operatingSystem": "Web Browser",
     "author": {
       "@type": "Person",
       "name": "akasshuu_",
-      "sameAs": "https://www.instagram.com/akasshuu_/"
+      "sameAs": [
+        "https://www.instagram.com/akasshuu_/",
+        "https://discord.gg/2uuwfHNbDm"
+      ]
     }
   }
   </script>
@@ -51,10 +55,14 @@
       --pencil-bg: rgba(22, 163, 74, 0.11);
       --scissors: #e11d48;
       --scissors-bg: rgba(225, 29, 72, 0.11);
+      --word: #7c3aed;
+      --word-bg: rgba(124, 58, 237, 0.11);
       --chat: #0d9488;
       --chat-bg: rgba(13, 148, 136, 0.12);
       --treat: #d97706;
       --treat-bg: rgba(217, 119, 6, 0.12);
+      --discord: #5865F2;
+      --discord-bg: rgba(88, 101, 242, 0.12);
       --good: #16a34a;
       --bad: #e11d48;
       --display: 'Bricolage Grotesque', system-ui, sans-serif;
@@ -67,7 +75,7 @@
       :root:not([data-theme="light"]) {
         --bg: #0c0c13;
         --bg-glow-1: rgba(255, 123, 71, 0.14);
-        --bg-glow-2: rgba(90, 169, 255, 0.14);
+        --bg-glow-2: rgba(167, 139, 250, 0.14);
         --surface: #151520;
         --surface-2: #1c1c2b;
         --fg: #f4f3fa;
@@ -82,10 +90,14 @@
         --pencil-bg: rgba(74, 222, 128, 0.15);
         --scissors: #ff5c7c;
         --scissors-bg: rgba(255, 92, 124, 0.15);
+        --word: #a78bfa;
+        --word-bg: rgba(167, 139, 250, 0.16);
         --chat: #2dd4bf;
         --chat-bg: rgba(45, 212, 191, 0.15);
         --treat: #fbbf24;
         --treat-bg: rgba(251, 191, 36, 0.15);
+        --discord: #7983f5;
+        --discord-bg: rgba(121, 131, 245, 0.16);
         --good: #4ade80;
         --bad: #ff5c7c;
         color-scheme: dark;
@@ -95,7 +107,7 @@
     :root[data-theme="dark"] {
       --bg: #0c0c13;
       --bg-glow-1: rgba(255, 123, 71, 0.14);
-      --bg-glow-2: rgba(90, 169, 255, 0.14);
+      --bg-glow-2: rgba(167, 139, 250, 0.14);
       --surface: #151520;
       --surface-2: #1c1c2b;
       --fg: #f4f3fa;
@@ -110,10 +122,14 @@
       --pencil-bg: rgba(74, 222, 128, 0.15);
       --scissors: #ff5c7c;
       --scissors-bg: rgba(255, 92, 124, 0.15);
+      --word: #a78bfa;
+      --word-bg: rgba(167, 139, 250, 0.16);
       --chat: #2dd4bf;
       --chat-bg: rgba(45, 212, 191, 0.15);
       --treat: #fbbf24;
       --treat-bg: rgba(251, 191, 36, 0.15);
+      --discord: #7983f5;
+      --discord-bg: rgba(121, 131, 245, 0.16);
       --good: #4ade80;
       --bad: #ff5c7c;
       color-scheme: dark;
@@ -144,7 +160,7 @@
     }
 
     .app {
-      max-width: 480px;
+      max-width: 500px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -153,13 +169,7 @@
     }
 
     /* Top Utility Bar */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 2px 0;
-    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 0; }
     .muttayi-pill {
       display: inline-flex;
       align-items: center;
@@ -191,18 +201,8 @@
       color: var(--muted);
       white-space: nowrap;
     }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--muted);
-      flex-shrink: 0;
-    }
-    .dot.live {
-      background: var(--good);
-      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
-      animation: pulse 2s infinite;
-    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+    .dot.live { background: var(--good); box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22); animation: pulse 2s infinite; }
     .dot.warn { background: var(--stone); }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
 
@@ -222,61 +222,21 @@
 
     /* Screens */
     .screen { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+    #s-menu, #s-spps, #s-word-menu { justify-content: center; padding-bottom: 76px; gap: 15px; }
 
-    /* Launcher Hub (Menu) */
-    #s-menu {
-      justify-content: center;
-      padding-bottom: 76px;
-      gap: 16px;
-    }
-    .crest-wrap {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 4px 2px;
-    }
+    .crest-wrap { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 4px 0; }
     .brand-icons { display: flex; gap: 8px; }
-    .badge-ic {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      transition: transform .25s ease;
-    }
+    .badge-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--line); transition: transform .25s ease; }
     .badge-ic:hover { transform: translateY(-3px); }
     .badge-ic.m0 { color: var(--stone); background: var(--stone-bg); }
     .badge-ic.m1 { color: var(--paper); background: var(--paper-bg); }
     .badge-ic.m2 { color: var(--pencil); background: var(--pencil-bg); }
     .badge-ic.m3 { color: var(--scissors); background: var(--scissors-bg); }
+    .badge-ic.mw { color: var(--word); background: var(--word-bg); font-family: var(--display); font-weight: 800; font-size: 1.05rem; }
 
-    h1 {
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: clamp(2rem, 8vw, 2.65rem);
-      line-height: 0.98;
-      margin: 0;
-      letter-spacing: -0.03em;
-    }
-    .tagline {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-    h2 {
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: 1.5rem;
-      line-height: 1.1;
-      margin: 0;
-      letter-spacing: -0.02em;
-    }
+    h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.9rem, 7.5vw, 2.5rem); line-height: 1.0; margin: 0; letter-spacing: -0.03em; }
+    h2 { font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
+    .tagline { margin: 0; font-size: 0.84rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 700; }
     .sub { color: var(--muted); margin: 6px 0 0; font-size: 0.92rem; line-height: 1.45; }
 
     /* Profile Name Strip */
@@ -303,30 +263,99 @@
       flex-shrink: 0;
     }
     .profile-meta { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-    .profile-meta span {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      font-weight: 700;
+    .profile-meta span { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+    .profile-meta input { border: 0; background: transparent; padding: 1px 0; font-weight: 700; font-size: 16px; width: 100%; outline: none; }
+    .profile-edit-tag { font-size: 0.74rem; color: var(--muted); font-weight: 600; padding: 4px 9px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); }
+
+    /* Game Selector Cards (Home Hub) */
+    .game-select-grid { display: flex; flex-direction: column; gap: 12px; }
+    .game-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transition: transform .14s, border-color .18s;
     }
-    .profile-meta input {
-      border: 0;
-      background: transparent;
-      padding: 1px 0;
-      font-weight: 700;
-      font-size: 16px;
-      width: 100%;
-      outline: none;
-    }
-    .profile-edit-tag {
+    .game-card:hover { transform: translateY(-2px); border-color: var(--fg); }
+    .game-card:active { transform: scale(0.985); }
+    .game-card.spps-card { border-color: rgba(37, 99, 235, 0.35); }
+    .game-card.word-card { border-color: rgba(124, 58, 237, 0.38); }
+    .gc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .gc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
       font-size: 0.74rem;
-      color: var(--muted);
-      font-weight: 600;
-      padding: 4px 9px;
+      font-weight: 700;
+    }
+    .spps-card .gc-badge { background: var(--paper-bg); color: var(--paper); }
+    .word-card .gc-badge { background: var(--word-bg); color: var(--word); }
+    .gc-play-pill { padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; color: #fff; }
+    .spps-card .gc-play-pill { background: var(--paper); }
+    .word-card .gc-play-pill { background: var(--word); }
+    .gc-title { font-family: var(--display); font-weight: 800; font-size: 1.32rem; line-height: 1.1; }
+    .gc-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.4; }
+    .gc-tiles { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .letter-tile {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      background: var(--word-bg);
+      color: var(--word);
+      border: 1px solid rgba(124, 58, 237, 0.28);
+    }
+
+    /* Discord Bug Report & Community Card */
+    .discord-card {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1.5px solid rgba(88, 101, 242, 0.34);
+      border-radius: 18px;
+      padding: 14px 15px;
+      box-shadow: var(--shadow);
+      transition: transform .13s, border-color .16s;
+    }
+    .discord-card:hover { transform: translateY(-2px); border-color: var(--discord); }
+    .discord-card:active { transform: scale(0.985); }
+    .discord-ic {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--discord-bg);
+      color: var(--discord);
+      border: 1px solid rgba(88, 101, 242, 0.25);
+    }
+    .discord-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+    .discord-title { font-family: var(--display); font-weight: 800; font-size: 1.02rem; color: var(--fg); line-height: 1.2; }
+    .discord-desc { font-size: 0.81rem; color: var(--muted); line-height: 1.38; }
+    .discord-cta {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--discord);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* Stacked Action Buttons */
@@ -342,79 +371,25 @@
       border-radius: 18px;
       padding: 15px 16px;
       box-shadow: var(--shadow);
-      transition: transform .12s, border-color .16s, box-shadow .16s;
+      transition: transform .12s, border-color .16s;
     }
     .hub-btn:hover { transform: translateY(-2px); border-color: var(--fg); }
     .hub-btn:active { transform: scale(0.985); }
-
-    .hub-btn.primary-action {
-      background: linear-gradient(135deg, var(--paper), #4f46e5);
-      border-color: transparent;
-      color: #ffffff;
-    }
-    .hub-btn.primary-action .hub-sub { color: rgba(255, 255, 255, 0.85); }
-    .hub-btn.primary-action .hub-ic {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: rgba(255, 255, 255, 0.25);
-      color: #fff;
-    }
-    .hub-btn.primary-action .hub-chev { color: rgba(255, 255, 255, 0.85); }
-
-    .hub-ic {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      flex-shrink: 0;
-    }
+    .hub-ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--surface-2); flex-shrink: 0; }
     .hub-btn.create .hub-ic { color: var(--pencil); background: var(--pencil-bg); }
     .hub-btn.join .hub-ic { color: var(--stone); background: var(--stone-bg); }
     .hub-btn.robot .hub-ic { color: var(--scissors); background: var(--scissors-bg); }
-
+    .hub-btn.word-create .hub-ic { color: var(--word); background: var(--word-bg); }
     .hub-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
-    .hub-title {
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: 1.15rem;
-      line-height: 1.15;
-    }
+    .hub-title { font-family: var(--display); font-weight: 800; font-size: 1.15rem; line-height: 1.15; }
     .hub-sub { font-size: 0.83rem; color: var(--muted); }
     .hub-chev { font-weight: 800; font-size: 1.1rem; color: var(--muted); }
 
-    .hub-footer-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-top: 2px;
-    }
-    .rules-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--fg);
-    }
+    .hub-footer-row { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; padding-top: 2px; }
+    .rules-link { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); padding: 8px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; }
     .rules-link:hover { border-color: var(--fg); }
-    .credit {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .credit a {
-      color: var(--fg);
-      font-weight: 700;
-      text-decoration: none;
-      border-bottom: 1px solid var(--line);
-    }
+    .credit { font-size: 0.8rem; color: var(--muted); }
+    .credit a { color: var(--fg); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--line); }
 
     /* Floating World Chat Button */
     .fab-chat {
@@ -454,59 +429,93 @@
       font-weight: 700;
     }
 
-    /* How to Play Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(10, 10, 18, 0.65);
-      backdrop-filter: blur(5px);
-      display: grid;
-      place-items: center;
-      padding: 16px;
-    }
-    .modal-card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      animation: pop .2s ease-out;
-    }
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(10, 10, 18, 0.65); backdrop-filter: blur(5px); display: grid; place-items: center; padding: 16px; }
+    .modal-card { width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; animation: pop .2s ease-out; }
     .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .matchup-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
-    .matchup {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      font-size: 0.88rem;
-    }
+    .matchup { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); font-size: 0.88rem; }
     .matchup .m0 { color: var(--stone); }
     .matchup .m1 { color: var(--paper); }
     .matchup .m2 { color: var(--pencil); }
     .matchup .m3 { color: var(--scissors); }
 
-    /* Quick Match Searching Screen */
-    .radar-ring {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      background: var(--paper-bg);
-      border: 2px solid var(--paper);
-      display: grid;
-      place-items: center;
-      color: var(--paper);
-      animation: pulse 1.4s infinite;
+    /* MAKE A WORD (2-5 Players Game UI) */
+    .players-strip { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pseat {
+      flex: 1 1 92px;
+      min-width: 88px;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color .15s, transform .15s, background .15s;
     }
+    .pseat.turn { border-color: var(--word); background: var(--word-bg); transform: translateY(-2px); }
+    .pseat.dead { opacity: 0.45; }
+    .pseat-name { font-size: 0.8rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pseat-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.74rem; color: var(--muted); gap: 4px; }
+    .hearts { letter-spacing: 1px; font-size: 0.72rem; }
+
+    .timer-wrap { width: 100%; background: var(--surface-2); border-radius: 999px; height: 8px; overflow: hidden; border: 1px solid var(--line); }
+    .timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--word), var(--paper)); transition: width .2s linear; }
+    .timer-fill.low { background: var(--bad); }
+
+    .letter-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; width: 100%; }
+    @media (max-width: 400px) { .letter-grid { grid-template-columns: repeat(6, 1fr); } }
+    .lkey {
+      border: 1.5px solid var(--line);
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px 0;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1rem;
+      transition: border-color .12s, background .12s, transform .1s;
+    }
+    .lkey:hover { border-color: var(--word); background: var(--word-bg); color: var(--word); }
+    .lkey:active { transform: scale(0.93); }
+
+    .word-stage {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .req-letter-box { display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px; border-radius: 16px; background: var(--word-bg); border: 1.5px solid var(--word); }
+    .req-letter-big { font-family: var(--display); font-weight: 800; font-size: 2.3rem; line-height: 1; color: var(--word); }
+    .chain-history { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; max-height: 105px; overflow-y: auto; width: 100%; padding: 4px 0; }
+    .word-chip { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-family: var(--mono); font-size: 0.8rem; font-weight: 700; }
+    .word-chip .last-char { color: var(--word); text-decoration: underline; }
+
+    .word-form { display: flex; gap: 8px; width: 100%; align-items: stretch; }
+    .word-prefix { display: grid; place-items: center; min-width: 46px; border-radius: 12px; background: var(--word-bg); border: 1.5px solid var(--word); font-family: var(--display); font-weight: 800; font-size: 1.35rem; color: var(--word); }
+    .word-form input {
+      flex: 1;
+      min-width: 0;
+      border: 1.5px solid var(--line);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 16px;
+      text-transform: uppercase;
+    }
+    .word-form input:focus { border-color: var(--word); outline: none; }
+    .word-err { min-height: 1.2em; margin: 0; font-size: 0.86rem; font-weight: 700; color: var(--bad); }
+
+    @keyframes shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+    .shake { animation: shake .32s ease; }
 
     /* Buy Me a Muttayi Screen */
     .treat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -529,202 +538,48 @@
     .treat-price { font-family: var(--mono); font-weight: 700; font-size: 1rem; color: var(--treat); }
     .treat-name { font-family: var(--display); font-weight: 800; font-size: 1.05rem; }
     .treat-sub { font-size: 0.78rem; color: var(--muted); }
-    .custom-amt-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
-      padding: 9px 14px;
-    }
+    .custom-amt-row { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 9px 14px; }
     .custom-amt-row.active { border-color: var(--treat); background: var(--treat-bg); }
     .custom-amt-row span { font-family: var(--mono); font-weight: 700; font-size: 1.1rem; color: var(--treat); }
-    .custom-amt-row input {
-      border: 0;
-      background: transparent;
-      width: 100%;
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 16px;
-      outline: none;
-    }
-    .pay-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      text-align: center;
-    }
-    .qr-frame {
-      background: #ffffff;
-      padding: 14px;
-      border-radius: 18px;
-      border: 1px solid var(--line);
-      display: inline-grid;
-      place-items: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-    }
-    .qr-frame canvas { display: block; width: 196px; height: 196px; image-rendering: pixelated; }
-    .upi-chip {
-      display: inline-flex;
-      align-items: center;
-      padding: 7px 13px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-    .btn.treat-pay {
-      background: var(--treat);
-      color: #16151f;
-      width: 100%;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .thanks-banner {
-      background: var(--treat-bg);
-      border: 1.5px solid var(--treat);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-weight: 700;
-      width: 100%;
-      animation: pop .25s ease-out;
-    }
+    .custom-amt-row input { border: 0; background: transparent; width: 100%; font-family: var(--mono); font-weight: 700; font-size: 16px; outline: none; }
+    .pay-box { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+    .qr-frame { background: #ffffff; padding: 12px; border-radius: 18px; border: 1px solid var(--line); display: inline-grid; place-items: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); }
+    .qr-frame img, .qr-frame canvas { display: block; width: 204px; height: 204px; object-fit: contain; }
+    .upi-chip { display: inline-flex; align-items: center; padding: 7px 13px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-family: var(--mono); font-size: 0.82rem; font-weight: 600; }
+    .btn.treat-pay { background: var(--treat); color: #16151f; width: 100%; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .thanks-banner { background: var(--treat-bg); border: 1.5px solid var(--treat); border-radius: 14px; padding: 12px 14px; font-weight: 700; width: 100%; animation: pop .25s ease-out; }
 
     /* World Chat Screen */
-    #s-chat {
-      height: calc(100dvh - 82px);
-      max-height: 780px;
-      min-height: 430px;
-      gap: 10px;
-    }
-    .chat-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      min-height: 0;
-      overflow: hidden;
-    }
-    .chat-head {
-      padding: 12px 15px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface-2);
-    }
-    .chat-nick-bar {
-      padding: 9px 14px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-    .chat-nick-bar input {
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      border-radius: 9px;
-      padding: 6px 10px;
-      font-weight: 700;
-      color: var(--fg);
-      flex: 1;
-      max-width: 190px;
-      font-size: 16px;
-    }
-    .chat-feed {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-    }
+    #s-chat { height: calc(100dvh - 82px); max-height: 780px; min-height: 430px; gap: 10px; }
+    .chat-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
+    .chat-head { padding: 12px 15px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; background: var(--surface-2); }
+    .chat-nick-bar { padding: 9px 14px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; font-size: 0.84rem; color: var(--muted); }
+    .chat-nick-bar input { border: 1px solid var(--line); background: var(--surface-2); border-radius: 9px; padding: 6px 10px; font-weight: 700; color: var(--fg); flex: 1; max-width: 190px; font-size: 16px; }
+    .chat-feed { flex: 1; min-height: 0; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
     .chat-feed::-webkit-scrollbar { width: 5px; }
     .chat-feed::-webkit-scrollbar-thumb { background: var(--line); border-radius: 99px; }
     .chat-empty { margin: auto; text-align: center; color: var(--muted); font-size: 0.9rem; max-width: 260px; }
     .cmsg { display: flex; gap: 9px; align-items: flex-start; animation: pop .2s ease-out; }
-    .cavatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: 0.85rem;
-      color: #fff;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .cbody {
-      min-width: 0;
-      flex: 1;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 4px 14px 14px 14px;
-      padding: 9px 12px;
-    }
+    .cavatar { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 0.85rem; color: #fff; flex-shrink: 0; margin-top: 2px; }
+    .cbody { min-width: 0; flex: 1; background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px 14px 14px 14px; padding: 9px 12px; }
     .cmsg.me .cbody { border-color: rgba(90, 169, 255, 0.4); }
     .cmeta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
     .cmeta b { font-size: 0.83rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .cmeta time { font-size: 0.7rem; color: var(--muted); flex-shrink: 0; }
     .ctext { margin: 0; font-size: 0.94rem; word-break: break-word; white-space: pre-wrap; }
-    .cinvite {
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 11px;
-      border-radius: 11px;
-      background: var(--paper-bg);
-      border: 1px solid rgba(90, 169, 255, 0.35);
-    }
-    .cinvite span { font-family: var(--mono); font-weight: 700; font-size: 0.88rem; color: var(--paper); }
+    .cinvite { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: 11px; background: var(--paper-bg); border: 1px solid rgba(90, 169, 255, 0.35); }
+    .cinvite.word-inv { background: var(--word-bg); border-color: rgba(167, 139, 250, 0.4); }
+    .cinvite span { font-family: var(--mono); font-weight: 700; font-size: 0.84rem; color: var(--paper); }
+    .cinvite.word-inv span { color: var(--word); }
     .btn-xs { border: 0; border-radius: 9px; padding: 8px 13px; font-size: 0.82rem; font-weight: 700; background: var(--paper); color: #fff; }
+    .cinvite.word-inv .btn-xs { background: var(--word); }
     .chat-form { padding: 10px 12px; border-top: 1px solid var(--line); display: flex; gap: 8px; background: var(--surface-2); }
-    .chat-form input {
-      flex: 1;
-      min-width: 0;
-      border: 1.5px solid var(--line);
-      background: var(--surface);
-      border-radius: 12px;
-      padding: 10px 13px;
-      font-size: 16px;
-    }
+    .chat-form input { flex: 1; min-width: 0; border: 1.5px solid var(--line); background: var(--surface); border-radius: 12px; padding: 10px 13px; font-size: 16px; }
     .chat-form button { border: 0; background: var(--chat); color: #fff; border-radius: 12px; padding: 0 18px; font-weight: 700; min-height: 44px; }
 
     /* Shared Game UI */
     .head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .back {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--fg);
-      border-radius: 11px;
-      padding: 9px 14px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      min-height: 40px;
-    }
+    .back { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 11px; padding: 9px 14px; font-weight: 700; font-size: 0.88rem; min-height: 40px; }
     .back:hover { border-color: var(--fg); }
     .sec-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: 0; }
 
@@ -732,17 +587,7 @@
     .seg button { border: 0; background: transparent; color: var(--muted); padding: 7px 11px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; }
     .seg button.active { background: var(--fg); color: var(--bg); }
 
-    .score-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 15px 16px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 10px;
-    }
+    .score-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 15px 16px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
     .sc-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .sc-side.them { align-items: flex-end; text-align: right; }
     .sc-name { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -754,22 +599,7 @@
     .sc-mid { font-size: 0.76rem; font-weight: 700; color: var(--muted); padding: 6px 11px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); white-space: nowrap; }
 
     .pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .mv {
-      position: relative;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 16px 8px 13px;
-      min-height: 92px;
-      border: 1.5px solid var(--line);
-      background: var(--surface);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      transition: border-color .15s, transform .12s, background .15s;
-    }
+    .mv { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 16px 8px 13px; min-height: 92px; border: 1.5px solid var(--line); background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); transition: border-color .15s, transform .12s, background .15s; }
     .mv svg { width: 38px; height: 38px; transition: transform .15s; }
     .mv span { font-size: 0.88rem; font-weight: 700; }
     .mv kbd { position: absolute; top: 7px; right: 8px; font-family: var(--mono); font-size: 0.65rem; color: var(--muted); opacity: 0.7; }
@@ -785,20 +615,7 @@
     .mv.picked.m2 { border-color: var(--pencil); background: var(--pencil-bg); opacity: 1; }
     .mv.picked.m3 { border-color: var(--scissors); background: var(--scissors-bg); opacity: 1; }
 
-    .result-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 20px 18px;
-      min-height: 180px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 11px;
-      text-align: center;
-    }
+    .result-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 18px; min-height: 180px; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 11px; text-align: center; }
     .vs { display: flex; align-items: center; justify-content: center; gap: 16px; width: 100%; }
     .vs .side { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; max-width: 38%; }
     .vs .ic-wrap { width: 68px; height: 68px; border-radius: 18px; display: grid; place-items: center; border: 1.5px solid var(--line); background: var(--surface-2); }
@@ -814,35 +631,18 @@
     .msg.lose { color: var(--bad); }
     .hint { color: var(--muted); margin: 0; font-size: 0.9rem; line-height: 1.45; max-width: 38ch; }
 
-    .btn {
-      border: 0;
-      background: var(--fg);
-      color: var(--bg);
-      border-radius: 12px;
-      padding: 13px 18px;
-      min-height: 46px;
-      font-weight: 700;
-      transition: transform .1s, opacity .15s;
-    }
+    .btn { border: 0; background: var(--fg); color: var(--bg); border-radius: 12px; padding: 13px 18px; min-height: 46px; font-weight: 700; transition: transform .1s, opacity .15s; }
     .btn:hover:not(:disabled) { opacity: 0.92; }
     .btn:active:not(:disabled) { transform: scale(0.98); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn.primary { background: var(--paper); color: #fff; }
+    .btn.word-btn { background: var(--word); color: #fff; }
     .btn.ghost { background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); }
     .btn.ghost:hover:not(:disabled) { border-color: var(--fg); opacity: 1; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; }
 
     /* Lobby & Room Code */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 11px; }
     .field { border: 1.5px solid var(--line); background: var(--surface-2); border-radius: 12px; padding: 11px 14px; width: 100%; font-size: 16px; }
     .codein { font-family: var(--mono); font-weight: 700; font-size: 1.35rem; letter-spacing: 0.24em; text-transform: uppercase; text-align: center; }
     .row { display: flex; gap: 10px; }
@@ -852,6 +652,7 @@
 
     .codebar { background: var(--surface); border: 1.5px dashed var(--line); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .code { font-family: var(--mono); font-weight: 700; font-size: clamp(2rem, 9vw, 2.5rem); letter-spacing: 0.2em; padding-left: 0.2em; color: var(--paper); }
+    .code.word-code { color: var(--word); }
 
     .pop { animation: pop .24s cubic-bezier(.22, 1, .36, 1); }
     @keyframes pop { from { transform: scale(0.92); opacity: 0.35; } to { transform: none; opacity: 1; } }
@@ -862,19 +663,14 @@
       .btn-row .btn { flex: 1 1 auto; padding: 11px 12px; font-size: 0.86rem; }
       .row { flex-direction: column; }
     }
-    @media (max-width: 640px), (hover: none) {
-      .mv kbd { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .pop, .dot.live, .radar-ring { animation: none; }
-      * { transition: none !important; }
-    }
+    @media (max-width: 640px), (hover: none) { .mv kbd { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .pop, .dot.live { animation: none; } * { transition: none !important; } }
   </style>
 </head>
 <body>
   <div class="app">
     <header class="topbar">
-      <button class="muttayi-pill" id="btn-muttayi" title="Support the creator">
+      <button class="muttayi-pill" id="btn-muttayi" title="Support Muttayi Arcade">
         <span aria-hidden="true">&#127852;</span>
         <span>Buy me a Muttayi</span>
       </button>
@@ -888,12 +684,12 @@
       </div>
     </header>
 
-    <!-- MAIN HUB MENU -->
+    <!-- MAIN HUB: MUTTAYI ARCADE -->
     <section class="screen" id="s-menu">
       <div class="crest-wrap">
         <div class="brand-icons" id="brand" aria-hidden="true"></div>
-        <h1>SPPS Arena</h1>
-        <p class="tagline">Stone &middot; Paper &middot; Pencil &middot; Scissors</p>
+        <h1>Muttayi Arcade</h1>
+        <p class="tagline">Sweet Multiplayer Mini-Games</p>
       </div>
 
       <label class="profile-chip">
@@ -905,25 +701,69 @@
         <span class="profile-edit-tag">Edit</span>
       </label>
 
-      <div class="hub-actions">
-        <button class="hub-btn primary-action" id="m-quick">
-          <span class="hub-ic" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </span>
-          <div class="hub-text">
-            <span class="hub-title">Quick Match</span>
-            <span class="hub-sub">Instant online 1v1 matchmaking</span>
+      <div class="game-select-grid">
+        <button class="game-card spps-card" id="go-spps">
+          <div class="gc-top">
+            <span class="gc-badge">1v1 &amp; Robot AI</span>
+            <span class="gc-play-pill">Open &rarr;</span>
           </div>
-          <span class="hub-chev" aria-hidden="true">&rarr;</span>
+          <div class="gc-title">Stone Paper Pencil Scissors</div>
+          <div class="gc-desc">Secret simultaneous throws with friends or Adaptive Robot. First to 5 points wins!</div>
         </button>
 
+        <button class="game-card word-card" id="go-word">
+          <div class="gc-top">
+            <span class="gc-badge">2–5 Players &amp; Bots</span>
+            <span class="gc-play-pill">Open &rarr;</span>
+          </div>
+          <div class="gc-title">Make a Word</div>
+          <div class="gc-desc">Pick the first letter, complete a word, and pass the last letter to the next player before time runs out!</div>
+          <div class="gc-tiles" aria-hidden="true">
+            <span class="letter-tile">S</span>
+            <span style="color:var(--muted);font-weight:700">&rarr;</span>
+            <span class="letter-tile">E</span>
+            <span style="color:var(--muted);font-weight:700">&rarr;</span>
+            <span class="letter-tile">T</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- DISCORD BUG REPORT & COMMUNITY CARD -->
+      <a class="discord-card" href="https://discord.gg/2uuwfHNbDm" target="_blank" rel="noopener">
+        <span class="discord-ic" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+        </span>
+        <div class="discord-text">
+          <span class="discord-title">Found a Bug? Join Our Discord</span>
+          <span class="discord-desc">Report glitches, suggest new mini-games, or find multiplayer teammates!</span>
+        </div>
+        <span class="discord-cta">Report / Join &rarr;</span>
+      </a>
+
+      <div class="hub-footer-row">
+        <span class="credit">Instagram &middot; <a href="https://www.instagram.com/akasshuu_/" target="_blank" rel="noopener">@akasshuu_</a></span>
+      </div>
+    </section>
+
+    <!-- ==================== GAME 1: SPPS MENU ==================== -->
+    <section class="screen" id="s-spps" hidden>
+      <div class="head-row">
+        <button class="back" data-home>&larr; Muttayi Arcade</button>
+      </div>
+      <div class="crest-wrap" style="padding-top:0">
+        <div class="brand-icons" id="spps-brand" aria-hidden="true"></div>
+        <h2>Stone Paper Pencil Scissors</h2>
+        <p class="sub" style="margin-top:2px">First to 5 points wins the match.</p>
+      </div>
+
+      <div class="hub-actions">
         <button class="hub-btn create" id="m-create">
           <span class="hub-ic" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
           </span>
           <div class="hub-text">
             <span class="hub-title">Create Room</span>
-            <span class="hub-sub">Get a 5-letter code for your friends</span>
+            <span class="hub-sub">Get a 5-letter code for a 1v1 friend match</span>
           </div>
           <span class="hub-chev" aria-hidden="true">&rarr;</span>
         </button>
@@ -952,37 +792,16 @@
       </div>
 
       <div class="hub-footer-row">
-        <button class="rules-link" id="btn-rules">
-          <span aria-hidden="true">&#128214;</span> How to Play
-        </button>
-        <span class="credit">Instagram &middot; <a href="https://www.instagram.com/akasshuu_/" target="_blank" rel="noopener">@akasshuu_</a></span>
+        <button class="rules-link" id="btn-rules-spps">&#128214; How to Play SPPS</button>
       </div>
     </section>
 
-    <!-- QUICK MATCH SEARCHING -->
-    <section class="screen" id="s-quick" hidden>
-      <div class="head-row">
-        <button class="back" id="qm-cancel">&larr; Cancel</button>
-      </div>
-      <div class="result-card" style="min-height:290px">
-        <div class="radar-ring" aria-hidden="true">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        </div>
-        <h2 id="qm-title">Finding an opponent...</h2>
-        <p class="hint" id="qm-hint">Matching you with another player online right now.</p>
-        <div class="btn-row" style="margin-top:6px">
-          <button class="btn ghost" id="qm-create">Create Private Room</button>
-          <button class="btn ghost" id="qm-robot">Play Robot Instead</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- JOIN ROOM SCREEN -->
+    <!-- SPPS JOIN ROOM -->
     <section class="screen" id="s-lobby" hidden>
       <div class="head-row">
-        <button class="back" data-back>&larr; Menu</button>
+        <button class="back" id="spps-join-back">&larr; Back</button>
       </div>
-      <h2>Join a Room</h2>
+      <h2>Join SPPS Room</h2>
       <div class="card">
         <label class="sec-label" for="nick">Your display name</label>
         <input class="field" id="nick" maxlength="16" placeholder="Player" autocomplete="nickname">
@@ -997,13 +816,13 @@
       <p class="status" id="l-status" aria-live="polite"></p>
     </section>
 
-    <!-- ONLINE MATCH -->
+    <!-- SPPS ONLINE MATCH -->
     <section class="screen" id="s-online" hidden>
       <div class="head-row">
-        <button class="back" data-back id="o-leave">&larr; Leave Room</button>
+        <button class="back" id="o-leave">&larr; Leave Room</button>
       </div>
       <div class="codebar">
-        <span class="sec-label">Room Code</span>
+        <span class="sec-label">SPPS Room Code</span>
         <div class="code" id="o-code">-----</div>
         <div class="btn-row">
           <button class="btn ghost" id="o-copy">Copy Code</button>
@@ -1036,10 +855,10 @@
       </div>
     </section>
 
-    <!-- ROBOT SCREEN -->
+    <!-- SPPS ROBOT -->
     <section class="screen" id="s-robot" hidden>
       <div class="head-row">
-        <button class="back" data-back>&larr; Menu</button>
+        <button class="back" id="r-back">&larr; Back</button>
         <div class="seg" role="group" aria-label="Robot difficulty">
           <button id="r-mode-classic" class="active">Classic</button>
           <button id="r-mode-smart">Adaptive</button>
@@ -1066,17 +885,176 @@
       <div class="result-card" id="r-result" aria-live="polite"></div>
     </section>
 
+    <!-- ==================== GAME 2: MAKE A WORD MENU ==================== -->
+    <section class="screen" id="s-word-menu" hidden>
+      <div class="head-row">
+        <button class="back" data-home>&larr; Muttayi Arcade</button>
+      </div>
+      <div class="crest-wrap" style="padding-top:0">
+        <div class="brand-icons" aria-hidden="true">
+          <span class="badge-ic mw">M</span>
+          <span class="badge-ic mw">A</span>
+          <span class="badge-ic mw">K</span>
+          <span class="badge-ic mw">E</span>
+        </div>
+        <h2>Make a Word</h2>
+        <p class="sub" style="margin-top:2px">2 to 5 players &bull; Last letter = Next player's first letter!</p>
+      </div>
+
+      <div class="hub-actions">
+        <button class="hub-btn word-create" id="w-create">
+          <span class="hub-ic" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <div class="hub-text">
+            <span class="hub-title">Create Word Room</span>
+            <span class="hub-sub">Host up to 5 players (or add bots!)</span>
+          </div>
+          <span class="hub-chev" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <button class="hub-btn join" id="w-join-open">
+          <span class="hub-ic" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+          </span>
+          <div class="hub-text">
+            <span class="hub-title">Join Word Room</span>
+            <span class="hub-sub">Enter a 5-letter Make a Word code</span>
+          </div>
+          <span class="hub-chev" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <button class="hub-btn robot" id="w-solo-bots">
+          <span class="hub-ic" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" x2="8" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="16"/></svg>
+          </span>
+          <div class="hub-text">
+            <span class="hub-title">Play vs Word Bots</span>
+            <span class="hub-sub">Instant 4-player match with 3 AI bots</span>
+          </div>
+          <span class="hub-chev" aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+
+      <div class="hub-footer-row">
+        <button class="rules-link" id="btn-rules-word">&#128214; How to Play Make a Word</button>
+      </div>
+    </section>
+
+    <!-- MAKE A WORD JOIN SCREEN -->
+    <section class="screen" id="s-word-join" hidden>
+      <div class="head-row">
+        <button class="back" id="w-join-back">&larr; Back</button>
+      </div>
+      <h2>Join Make a Word</h2>
+      <div class="card">
+        <label class="sec-label" for="w-nick-in">Your display name</label>
+        <input class="field" id="w-nick-in" maxlength="16" placeholder="Player" autocomplete="nickname">
+      </div>
+      <div class="card">
+        <label class="sec-label" for="w-code-in">Enter 5-letter room code</label>
+        <div class="row">
+          <input class="field codein" id="w-code-in" maxlength="5" placeholder="W4K9T" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button class="btn word-btn" id="w-join-btn">Join Room</button>
+        </div>
+      </div>
+      <p class="status" id="w-join-status" aria-live="polite"></p>
+    </section>
+
+    <!-- MAKE A WORD ROOM & ARENA (2-5 PLAYERS) -->
+    <section class="screen" id="s-word" hidden>
+      <div class="head-row">
+        <button class="back" id="w-leave">&larr; Leave</button>
+        <span class="pill" id="w-room-pill">2–5 Players</span>
+      </div>
+
+      <div class="codebar" id="w-codebar">
+        <span class="sec-label">Make a Word Room Code</span>
+        <div class="code word-code" id="w-code">-----</div>
+        <div class="btn-row">
+          <button class="btn ghost" id="w-copy">Copy Code</button>
+          <button class="btn ghost" id="w-link">Copy Link</button>
+          <button class="btn word-btn" id="w-share-chat">Post to World Chat</button>
+        </div>
+      </div>
+
+      <!-- Players strip (up to 5 players) -->
+      <div class="players-strip" id="w-players"></div>
+
+      <!-- Lobby Controls -->
+      <div class="word-stage" id="w-lobby-panel" hidden>
+        <p class="msg" id="w-lobby-msg">Waiting for players (2–5)...</p>
+        <div id="w-host-controls" style="width:100%;display:flex;flex-direction:column;gap:12px" hidden>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <span class="sec-label">Turn Timer</span>
+            <div class="seg" id="w-timer-seg">
+              <button type="button" data-sec="15">15s</button>
+              <button type="button" data-sec="20" class="active">20s</button>
+              <button type="button" data-sec="30">30s</button>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn ghost" id="w-add-bot">+ Add Bot</button>
+            <button type="button" class="btn word-btn" id="w-start-btn" disabled>Start Match (Need 2+)</button>
+          </div>
+        </div>
+        <p class="hint" id="w-guest-wait" hidden>Waiting for the host to start the match...</p>
+      </div>
+
+      <!-- First Letter Picker (Start of Match) -->
+      <div class="word-stage" id="w-pick-panel" hidden>
+        <h2 id="w-pick-title">Choose the Starting Letter!</h2>
+        <p class="hint" id="w-pick-hint">Pick any letter below—then you must complete the first word with it.</p>
+        <div class="letter-grid" id="w-letter-grid"></div>
+        <button type="button" class="btn ghost" id="w-rand-letter">Pick Random Letter</button>
+      </div>
+
+      <!-- Live Word Chain Arena -->
+      <div class="word-stage" id="w-play-panel" hidden>
+        <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px">
+          <span class="sec-label" id="w-turn-label">Turn</span>
+          <span class="pill" id="w-timer-text">20s</span>
+        </div>
+        <div class="timer-wrap"><div class="timer-fill" id="w-timer-fill"></div></div>
+
+        <div class="req-letter-box">
+          <span style="font-size:0.85rem;font-weight:700;color:var(--muted)">Starts with</span>
+          <span class="req-letter-big" id="w-req-letter">A</span>
+        </div>
+
+        <p class="msg" id="w-status-line" style="font-size:0.98rem">Type an English word!</p>
+
+        <div class="chain-history" id="w-chain"></div>
+
+        <form class="word-form" id="w-form">
+          <div class="word-prefix" id="w-prefix">A</div>
+          <input id="w-word-in" maxlength="24" placeholder="Type word..." autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+          <button type="submit" class="btn word-btn" id="w-submit-btn">Go</button>
+        </form>
+        <p class="word-err" id="w-err" aria-live="polite"></p>
+      </div>
+
+      <!-- Game Over Panel -->
+      <div class="word-stage" id="w-over-panel" hidden>
+        <h2 id="w-win-title">Match Over!</h2>
+        <p class="hint" id="w-win-sub"></p>
+        <div class="chain-history" id="w-over-chain"></div>
+        <div class="btn-row">
+          <button type="button" class="btn word-btn" id="w-again-btn" hidden>Play Again</button>
+          <button type="button" class="btn ghost" id="w-over-leave">Back to Menu</button>
+        </div>
+      </div>
+    </section>
+
     <!-- WORLD CHAT SCREEN -->
     <section class="screen" id="s-chat" hidden>
       <div class="head-row">
-        <button class="back" data-back>&larr; Menu</button>
+        <button class="back" id="chat-back">&larr; Back</button>
         <span class="pill"><span class="dot live" id="wc-dot"></span><span id="wc-online">1 online</span></span>
       </div>
 
       <div class="chat-card" aria-label="World Chat">
-        <div class="chat-head">
-          <h2>World Chat</h2>
-        </div>
+        <div class="chat-head"><h2>World Chat</h2></div>
         <div class="chat-nick-bar">
           <span>Your name:</span>
           <input id="wc-nick" maxlength="16" placeholder="Player" aria-label="Your chat nickname">
@@ -1094,13 +1072,13 @@
     <!-- BUY ME A MUTTAYI (UPI SUPPORT MENU) -->
     <section class="screen" id="s-support" hidden>
       <div class="head-row">
-        <button class="back" data-back>&larr; Menu</button>
+        <button class="back" id="support-back">&larr; Back</button>
         <span class="pill" style="color:var(--treat)">UPI &bull; Zero Fees</span>
       </div>
 
       <div>
         <h2>Good catch! Buy me a Muttayi &#127852;</h2>
-        <p class="sub">Pick a treat below to support SPPS Arena and keep it free &amp; ad-free.</p>
+        <p class="sub">Pick a treat below to support Muttayi Arcade and keep both games free &amp; ad-free.</p>
       </div>
 
       <div class="treat-grid">
@@ -1137,11 +1115,12 @@
       <div class="pay-box">
         <p class="msg" id="pay-summary">&#127852; Muttayi &middot; &#8377;10</p>
         <div class="qr-frame">
-          <canvas id="qr-canvas" width="196" height="196" aria-label="UPI Payment QR Code"></canvas>
+          <img id="qr-img" src="qr.png" alt="UPI Payment QR Code for akashkingleo-1@oksbi">
+          <canvas id="qr-canvas" width="204" height="204" aria-label="UPI Payment QR Code" hidden></canvas>
         </div>
         <div class="upi-chip"><span>akashkingleo-1@oksbi</span></div>
 
-        <a class="btn treat-pay" id="pay-upi-link" href="upi://pay?pa=akashkingleo-1@oksbi&pn=Akash&cu=INR&am=10.00&tn=Buy%20me%20a%20Muttayi">
+        <a class="btn treat-pay" id="pay-upi-link" href="upi://pay?pa=akashkingleo-1@oksbi&pn=Akash&cu=INR&am=10.00&tn=Buy%20me%20a%20Muttayi%20(Muttayi%20Arcade)">
           Pay &#8377;10 via UPI App
         </a>
 
@@ -1152,9 +1131,9 @@
         </div>
 
         <div class="thanks-banner" id="pay-thanks" hidden>
-          Thank you so much for the treat! You made Akash's day &#10084;&#65039;
+          Thank you so much for the treat! You made Muttayi Arcade possible &#10084;&#65039;
         </div>
-        <p class="hint">Scan with GPay, PhonePe, Paytm or BHIM. On one phone, tap <strong>Pay via UPI App</strong>, <strong>Save QR</strong> for gallery scan, or <strong>Copy UPI ID</strong>.</p>
+        <p class="hint" id="pay-qr-note">Scan this QR with GPay, PhonePe, Paytm or BHIM and pay <strong>&#8377;10</strong> (or tap <strong>Pay via UPI App</strong> / <strong>Save QR</strong>).</p>
       </div>
     </section>
   </div>
@@ -1173,14 +1152,7 @@
         <h2 id="rules-title">How to Play</h2>
         <button class="icon-btn" id="modal-close" aria-label="Close rules">&times;</button>
       </div>
-      <p class="hint" style="text-align:left;max-width:none">Pick your weapon secretly. Both players reveal together. Win a round to score 1 point—first to <strong>5 points</strong> wins! Draws score nothing.</p>
-      <div class="matchup-grid">
-        <div class="matchup"><b class="m0">Stone</b> <span>crushes <strong>Scissors</strong> &amp; snaps <strong>Pencil</strong></span></div>
-        <div class="matchup"><b class="m3">Scissors</b> <span>cut <strong>Paper</strong> &amp; <strong>Pencil</strong></span></div>
-        <div class="matchup"><b class="m1">Paper</b> <span>covers <strong>Stone</strong></span></div>
-        <div class="matchup"><b class="m2">Pencil</b> <span>writes on <strong>Paper</strong></span></div>
-      </div>
-      <p class="hint" style="text-align:left;max-width:none"><strong>Tip:</strong> On PC, press keys <code>1</code>–<code>4</code> to throw fast. Use <strong>World Chat</strong> to challenge anyone online!</p>
+      <div id="rules-body"></div>
       <button class="btn primary" id="modal-ok">Got it</button>
     </div>
   </div>
@@ -1192,8 +1164,8 @@
   var TARGET = 5;
   var UPI_ID = 'akashkingleo-1@oksbi';
   var UPI_NAME = 'Akash';
-  var screens = ['menu', 'quick', 'chat', 'robot', 'lobby', 'online', 'support'];
-  var cur = 'menu';
+  var screens = ['menu', 'spps', 'lobby', 'online', 'robot', 'word-menu', 'word-join', 'word', 'chat', 'support'];
+  var cur = 'menu', prevScreen = 'menu';
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -1228,10 +1200,7 @@
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
   function applyTheme(t) {
-    if (t) {
-      document.documentElement.setAttribute('data-theme', t);
-      try { localStorage.setItem('spps_theme', t); } catch (e) {}
-    }
+    if (t) { document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('spps_theme', t); } catch (e) {} }
     $('btn-theme').innerHTML = isDarkActive() ? themeIconSun : themeIconMoon;
   }
   try {
@@ -1261,14 +1230,10 @@
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       if (actx.state === 'suspended') actx.resume();
-      var t = actx.currentTime + (delay || 0);
-      var o = actx.createOscillator(), g = actx.createGain();
-      o.type = type || 'triangle';
-      o.frequency.setValueAtTime(freq, t);
-      g.gain.setValueAtTime(0.08, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      o.connect(g); g.connect(actx.destination);
-      o.start(t); o.stop(t + dur);
+      var t = actx.currentTime + (delay || 0), o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || 'triangle'; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur);
     } catch (e) {}
   }
   function sfx(kind) {
@@ -1283,166 +1248,114 @@
   var unreadChat = 0;
   function updateUnreadBadge() {
     var b = $('fab-unread');
-    if (unreadChat > 0) {
-      b.textContent = unreadChat > 99 ? '99+' : String(unreadChat);
-      b.hidden = false;
-    } else {
-      b.hidden = true;
-    }
+    if (unreadChat > 0) { b.textContent = unreadChat > 99 ? '99+' : String(unreadChat); b.hidden = false; }
+    else b.hidden = true;
   }
   function show(id) {
+    if (cur !== 'chat' && cur !== 'support') prevScreen = cur;
     cur = id;
     screens.forEach(function (s) { $('s-' + s).hidden = s !== id; });
-    $('fab-chat').hidden = !(id === 'menu' || id === 'lobby');
-    if (id === 'chat') {
-      unreadChat = 0;
-      updateUnreadBadge();
-      renderChat(true);
-    } else if (id === 'support') {
-      $('pay-thanks').hidden = true;
-      updatePaymentView();
-    }
+    $('fab-chat').hidden = !(id === 'menu' || id === 'spps' || id === 'word-menu' || id === 'lobby' || id === 'word-join');
+    if (id === 'chat') { unreadChat = 0; updateUnreadBadge(); renderChat(true); }
+    else if (id === 'support') { $('pay-thanks').hidden = true; updatePaymentView(); }
     window.scrollTo(0, 0);
   }
 
-  /* ---------- MODAL (HOW TO PLAY) ---------- */
-  $('btn-rules').addEventListener('click', function () { $('modal-rules').hidden = false; });
+  /* ---------- RULES MODAL ---------- */
+  function openRules(which) {
+    if (which === 'word') {
+      $('rules-title').textContent = 'How to Play Make a Word';
+      $('rules-body').innerHTML =
+        '<p class="hint" style="text-align:left;max-width:none">A multiplayer word chain game for <strong>2 to 5 players</strong>:</p>' +
+        '<div class="matchup-grid">' +
+          '<div class="matchup"><strong>1. Pick Start Letter:</strong> <span>The first player picks any letter (A–Z) and completes a word starting with it.</span></div>' +
+          '<div class="matchup"><strong>2. Chain the Last Letter:</strong> <span>The <strong>last letter</strong> of your word becomes the next player\'s required <strong>first letter</strong>!</span></div>' +
+          '<div class="matchup"><strong>3. Real Words Only:</strong> <span>Minimum 2 letters, valid English word, and no repeating words already played.</span></div>' +
+          '<div class="matchup"><strong>4. 3 Hearts:</strong> <span>Run out of time and lose a heart. Last player standing wins!</span></div>' +
+        '</div>';
+    } else {
+      $('rules-title').textContent = 'How to Play SPPS';
+      $('rules-body').innerHTML =
+        '<p class="hint" style="text-align:left;max-width:none">Pick your weapon secretly. Both players reveal together. First to <strong>5 points</strong> wins! Draws score nothing.</p>' +
+        '<div class="matchup-grid">' +
+          '<div class="matchup"><b class="m0">Stone</b> <span>crushes <strong>Scissors</strong> &amp; snaps <strong>Pencil</strong></span></div>' +
+          '<div class="matchup"><b class="m3">Scissors</b> <span>cut <strong>Paper</strong> &amp; <strong>Pencil</strong></span></div>' +
+          '<div class="matchup"><b class="m1">Paper</b> <span>covers <strong>Stone</strong></span></div>' +
+          '<div class="matchup"><b class="m2">Pencil</b> <span>writes on <strong>Paper</strong></span></div>' +
+        '</div>';
+    }
+    $('modal-rules').hidden = false;
+  }
+  $('btn-rules-spps').addEventListener('click', function () { openRules('spps'); });
+  $('btn-rules-word').addEventListener('click', function () { openRules('word'); });
   $('modal-close').addEventListener('click', function () { $('modal-rules').hidden = true; });
   $('modal-ok').addEventListener('click', function () { $('modal-rules').hidden = true; });
   $('modal-rules').addEventListener('click', function (e) { if (e.target === this) this.hidden = true; });
 
-  /* ---------- BUY ME A MUTTAYI (UPI PAYMENT) ---------- */
-  var payTreatName = 'Muttayi';
-  var payTreatEmoji = '\uD83C\uDF6C';
-  var payAmount = 10;
+  /* ---------- BUY ME A MUTTAYI (UPI PAYMENT WITH YOUR qr.png) ---------- */
+  var payTreatName = 'Muttayi', payTreatEmoji = '\uD83C\uDF6C', payAmount = 10, useFallbackCanvas = false;
+  $('qr-img').addEventListener('error', function () { useFallbackCanvas = true; $('qr-img').hidden = true; $('qr-canvas').hidden = false; updatePaymentView(); });
+  $('qr-img').addEventListener('load', function () { useFallbackCanvas = false; $('qr-img').hidden = false; $('qr-canvas').hidden = true; });
 
   function buildUpiUrl(amount, note) {
     var url = 'upi://pay?pa=' + UPI_ID + '&pn=' + encodeURIComponent(UPI_NAME) + '&cu=INR&tn=' + encodeURIComponent(note);
     if (amount && amount >= 1) url += '&am=' + Number(amount).toFixed(2);
     return url;
   }
-
   function drawQrToCanvas(text) {
-    var canvas = $('qr-canvas'), ctx = canvas.getContext('2d'), size = 196;
+    var canvas = $('qr-canvas'), ctx = canvas.getContext('2d'), size = 204;
     canvas.width = size; canvas.height = size;
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size);
     if (typeof window.qrcode !== 'function') {
       ctx.fillStyle = '#16151f'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('UPI: ' + UPI_ID, size / 2, size / 2);
-      return;
+      ctx.fillText('UPI: ' + UPI_ID, size / 2, size / 2); return;
     }
-    var qr = window.qrcode(0, 'M');
-    qr.addData(text); qr.make();
+    var qr = window.qrcode(0, 'M'); qr.addData(text); qr.make();
     var count = qr.getModuleCount(), pad = 10, cell = (size - pad * 2) / count;
     ctx.fillStyle = '#16151f';
-    for (var r = 0; r < count; r++) {
-      for (var c = 0; c < count; c++) {
-        if (qr.isDark(r, c)) ctx.fillRect(Math.floor(pad + c * cell), Math.floor(pad + r * cell), Math.ceil(cell), Math.ceil(cell));
-      }
-    }
+    for (var r = 0; r < count; r++) for (var c = 0; c < count; c++) if (qr.isDark(r, c)) ctx.fillRect(Math.floor(pad + c * cell), Math.floor(pad + r * cell), Math.ceil(cell), Math.ceil(cell));
   }
-
   function updatePaymentView() {
     var validAmt = payAmount && payAmount >= 1 ? Math.round(payAmount * 100) / 100 : 0;
-    var upiUrl = buildUpiUrl(validAmt, 'Buy me a ' + payTreatName + ' (SPPS Arena)');
+    var upiUrl = buildUpiUrl(validAmt, 'Buy me a ' + payTreatName + ' (Muttayi Arcade)');
     $('pay-summary').textContent = validAmt ? (payTreatEmoji + ' ' + payTreatName + ' \u00b7 \u20B9' + validAmt) : (payTreatEmoji + ' Custom Treat \u00b7 Enter amount');
     var upiBtn = $('pay-upi-link');
     upiBtn.href = upiUrl;
     upiBtn.textContent = validAmt ? ('Pay \u20B9' + validAmt + ' via UPI App') : 'Open UPI App (Enter Amount)';
-    drawQrToCanvas(upiUrl);
+    $('pay-qr-note').innerHTML = validAmt
+      ? 'Scan this QR with GPay, PhonePe, Paytm or BHIM and pay <strong>&#8377;' + validAmt + '</strong> (or tap <strong>Pay via UPI App</strong> / <strong>Save QR</strong>).'
+      : 'Scan this QR with GPay, PhonePe, Paytm or BHIM and enter your amount.';
+    if (useFallbackCanvas) drawQrToCanvas(upiUrl);
   }
-
   var treatButtons = [].slice.call(document.querySelectorAll('.treat-btn'));
   treatButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       treatButtons.forEach(function (b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      $('custom-amt-wrap').classList.remove('active');
-      $('custom-amt').value = '';
-      payTreatName = btn.getAttribute('data-treat');
-      payTreatEmoji = btn.getAttribute('data-emoji');
-      payAmount = Number(btn.getAttribute('data-amt'));
-      $('pay-thanks').hidden = true;
-      sfx('pick');
-      updatePaymentView();
+      btn.classList.add('active'); $('custom-amt-wrap').classList.remove('active'); $('custom-amt').value = '';
+      payTreatName = btn.getAttribute('data-treat'); payTreatEmoji = btn.getAttribute('data-emoji'); payAmount = Number(btn.getAttribute('data-amt'));
+      $('pay-thanks').hidden = true; sfx('pick'); updatePaymentView();
     });
   });
-
   $('custom-amt').addEventListener('input', function () {
     var val = parseFloat(this.value);
     treatButtons.forEach(function (b) { b.classList.remove('active'); });
     $('custom-amt-wrap').classList.add('active');
     payTreatName = 'Custom Treat'; payTreatEmoji = '\u2728';
     payAmount = (!isNaN(val) && val > 0) ? Math.min(val, 100000) : 0;
-    $('pay-thanks').hidden = true;
-    updatePaymentView();
+    $('pay-thanks').hidden = true; updatePaymentView();
   });
-
   $('pay-copy').addEventListener('click', function () {
-    var b = this;
-    try { navigator.clipboard.writeText(UPI_ID).then(function () { b.textContent = 'UPI Copied!'; sfx('pick'); setTimeout(function () { b.textContent = 'Copy UPI ID'; }, 1600); }); } catch (e) {}
+    var b = this; try { navigator.clipboard.writeText(UPI_ID).then(function () { b.textContent = 'UPI Copied!'; sfx('pick'); setTimeout(function () { b.textContent = 'Copy UPI ID'; }, 1600); }); } catch (e) {}
   });
   $('pay-save-qr').addEventListener('click', function () {
-    try {
-      var a = document.createElement('a');
-      a.href = $('qr-canvas').toDataURL('image/png');
-      a.download = 'spps-muttayi-upi-' + (payAmount || 'custom') + '.png';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      sfx('pick');
-    } catch (e) {}
+    try { var a = document.createElement('a'); a.href = useFallbackCanvas ? $('qr-canvas').toDataURL('image/png') : 'qr.png'; a.download = 'muttayi-arcade-upi-qr.png'; document.body.appendChild(a); a.click(); document.body.removeChild(a); sfx('pick'); } catch (e) {}
   });
   $('pay-done').addEventListener('click', function () { $('pay-thanks').hidden = false; sfx('win'); });
 
-  /* ---------- MOVES & RULES ---------- */
-  var MOVES = [
-    { name: 'Stone', p: '<path d="M4.5 14.5 6.5 8 12 4.5 18 7.5 20 13.5 16.5 19H8z"/><path d="M6.5 8 10 11l2 8M10 11l8-3.5"/>' },
-    { name: 'Paper', p: '<path d="M6.5 3h7.5l4 4v14h-11.5z"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6M9.5 18.5h3.5"/>' },
-    { name: 'Pencil', p: '<path d="M15.5 4.5 19.5 8.5 8.5 19.5 4 20l.5-4.5z"/><path d="M13 7l4 4M4.5 15.5l4 4"/>' },
-    { name: 'Scissors', p: '<circle cx="6" cy="6.5" r="2.6"/><circle cx="6" cy="17.5" r="2.6"/><path d="M8.2 8 20 18M8.2 16 20 6"/>' }
-  ];
-  var BEATS = { 0: { 3: 'crushes', 2: 'snaps' }, 1: { 0: 'covers' }, 2: { 1: 'writes on' }, 3: { 1: 'cut', 2: 'cut' } };
-
-  function icon(i, size) {
-    return '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + MOVES[i].p + '</svg>';
-  }
-  function outcome(a, b) { if (a === b) return 0; return BEATS[a][b] ? 1 : -1; }
-  function beatLine(w, l) { return MOVES[w].name + ' ' + BEATS[w][l] + ' ' + MOVES[l].name.toLowerCase() + '.'; }
-
-  $('brand').innerHTML = [0, 1, 2, 3].map(function (i) { return '<span class="badge-ic m' + i + '">' + icon(i, 19) + '</span>'; }).join('');
-
-  function makePad(el, handler) {
-    el.innerHTML = '';
-    MOVES.forEach(function (m, i) {
-      var b = document.createElement('button');
-      b.className = 'mv m' + i;
-      b.setAttribute('aria-label', m.name);
-      b.innerHTML = '<kbd>' + (i + 1) + '</kbd>' + icon(i, 36) + '<span>' + m.name + '</span>';
-      b.addEventListener('click', function () { handler(i); });
-      el.appendChild(b);
-    });
-    return [].slice.call(el.querySelectorAll('.mv'));
-  }
-  function setPad(nums, disabled, pickedIdx) {
-    nums.forEach(function (n, idx) { n.disabled = disabled; n.classList.toggle('picked', idx === pickedIdx); });
-  }
-  function renderPips(el, count, cls) {
-    var html = '';
-    for (var i = 0; i < TARGET; i++) html += '<span class="pip' + (i < count ? ' ' + cls : '') + '"></span>';
-    el.innerHTML = html;
-  }
-  function vsBlock(mine, theirs, mineLabel, theirLabel, result) {
-    return '<div class="vs pop">' +
-      '<div class="side"><span class="ic-wrap m' + mine + (result > 0 ? ' win' : '') + '">' + icon(mine, 40) + '</span><small>' + esc(mineLabel) + '</small></div>' +
-      '<span class="vs-badge">VS</span>' +
-      '<div class="side"><span class="ic-wrap m' + theirs + (result < 0 ? ' win' : '') + '">' + icon(theirs, 40) + '</span><small>' + esc(theirLabel) + '</small></div>' +
-      '</div>';
-  }
-
   /* ---------- NICKNAME SYNC ---------- */
   function avatarColor(name) {
-    var palette = ['#ea580c', '#2563eb', '#16a34a', '#e11d48', '#9333ea', '#0d9488', '#d97706'];
-    var h = 0;
-    for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) | 0;
+    var palette = ['#ea580c', '#2563eb', '#16a34a', '#e11d48', '#7c3aed', '#0d9488', '#d97706'];
+    var h = 0; for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) | 0;
     return palette[Math.abs(h) % palette.length];
   }
   function loadNick() { try { return cleanName(localStorage.getItem('spps_nick')) || ''; } catch (e) { return ''; } }
@@ -1454,42 +1367,74 @@
   function saveNick(val) {
     var c = cleanName(val);
     try { localStorage.setItem('spps_nick', c); } catch (e) {}
-    if ($('menu-nick').value !== c) $('menu-nick').value = c;
-    if ($('nick').value !== c) $('nick').value = c;
-    if ($('wc-nick').value !== c) $('wc-nick').value = c;
+    ['menu-nick', 'nick', 'wc-nick', 'w-nick-in'].forEach(function (id) { if ($(id).value !== c) $(id).value = c; });
     updateMenuAvatar(c || 'Player');
   }
-  var initialNick = loadNick() || 'Player' + Math.floor(10 + Math.random() * 89);
-  saveNick(initialNick);
-  $('menu-nick').addEventListener('input', function () { saveNick(this.value); });
-  $('nick').addEventListener('input', function () { saveNick(this.value); });
-  $('wc-nick').addEventListener('input', function () { saveNick(this.value); });
-  function getMyName() { return cleanName($('menu-nick').value || $('nick').value || $('wc-nick').value) || 'Player'; }
+  saveNick(loadNick() || 'Player' + Math.floor(10 + Math.random() * 89));
+  ['menu-nick', 'nick', 'wc-nick', 'w-nick-in'].forEach(function (id) {
+    $(id).addEventListener('input', function () { saveNick(this.value); });
+  });
+  function getMyName() { return cleanName($('menu-nick').value || $('nick').value || $('wc-nick').value || $('w-nick-in').value) || 'Player'; }
 
-  /* ---------- ROBOT MODE ---------- */
+  /* ---------- MOVES & SPPS HELPERS ---------- */
+  var MOVES = [
+    { name: 'Stone', p: '<path d="M4.5 14.5 6.5 8 12 4.5 18 7.5 20 13.5 16.5 19H8z"/><path d="M6.5 8 10 11l2 8M10 11l8-3.5"/>' },
+    { name: 'Paper', p: '<path d="M6.5 3h7.5l4 4v14h-11.5z"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6M9.5 18.5h3.5"/>' },
+    { name: 'Pencil', p: '<path d="M15.5 4.5 19.5 8.5 8.5 19.5 4 20l.5-4.5z"/><path d="M13 7l4 4M4.5 15.5l4 4"/>' },
+    { name: 'Scissors', p: '<circle cx="6" cy="6.5" r="2.6"/><circle cx="6" cy="17.5" r="2.6"/><path d="M8.2 8 20 18M8.2 16 20 6"/>' }
+  ];
+  var BEATS = { 0: { 3: 'crushes', 2: 'snaps' }, 1: { 0: 'covers' }, 2: { 1: 'writes on' }, 3: { 1: 'cut', 2: 'cut' } };
+
+  function icon(i, size) { return '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + MOVES[i].p + '</svg>'; }
+  function outcome(a, b) { if (a === b) return 0; return BEATS[a][b] ? 1 : -1; }
+  function beatLine(w, l) { return MOVES[w].name + ' ' + BEATS[w][l] + ' ' + MOVES[l].name.toLowerCase() + '.'; }
+
+  var crestHtml = [0, 1, 2, 3].map(function (i) { return '<span class="badge-ic m' + i + '">' + icon(i, 19) + '</span>'; }).join('');
+  $('brand').innerHTML = crestHtml + '<span class="badge-ic mw">W</span>';
+  $('spps-brand').innerHTML = crestHtml;
+
+  function makePad(el, handler) {
+    el.innerHTML = '';
+    MOVES.forEach(function (m, i) {
+      var b = document.createElement('button');
+      b.className = 'mv m' + i; b.setAttribute('aria-label', m.name);
+      b.innerHTML = '<kbd>' + (i + 1) + '</kbd>' + icon(i, 36) + '<span>' + m.name + '</span>';
+      b.addEventListener('click', function () { handler(i); });
+      el.appendChild(b);
+    });
+    return [].slice.call(el.querySelectorAll('.mv'));
+  }
+  function setPad(nums, disabled, pickedIdx) { nums.forEach(function (n, idx) { n.disabled = disabled; n.classList.toggle('picked', idx === pickedIdx); }); }
+  function renderPips(el, count, cls) {
+    var html = ''; for (var i = 0; i < TARGET; i++) html += '<span class="pip' + (i < count ? ' ' + cls : '') + '"></span>';
+    el.innerHTML = html;
+  }
+  function vsBlock(mine, theirs, mineLabel, theirLabel, result) {
+    return '<div class="vs pop">' +
+      '<div class="side"><span class="ic-wrap m' + mine + (result > 0 ? ' win' : '') + '">' + icon(mine, 40) + '</span><small>' + esc(mineLabel) + '</small></div>' +
+      '<span class="vs-badge">VS</span>' +
+      '<div class="side"><span class="ic-wrap m' + theirs + (result < 0 ? ' win' : '') + '">' + icon(theirs, 40) + '</span><small>' + esc(theirLabel) + '</small></div></div>';
+  }
+
+  /* ---------- SPPS ROBOT MODE ---------- */
   var rMe = 0, rCpu = 0, rRound = 1, rOver = false, rSmart = false, rHistory = [];
   var rNums = makePad($('r-pad'), rThrow);
   function rRender() {
     $('r-me').textContent = rMe; $('r-cpu').textContent = rCpu;
     $('r-round').textContent = rOver ? 'Final' : 'Round ' + rRound;
     $('r-cpu-label').textContent = rSmart ? 'Adaptive Bot' : 'Classic Bot';
-    renderPips($('r-pips-me'), rMe, 'on-me');
-    renderPips($('r-pips-cpu'), rCpu, 'on-them');
+    renderPips($('r-pips-me'), rMe, 'on-me'); renderPips($('r-pips-cpu'), rCpu, 'on-them');
   }
   function rBotPick() {
     if (!rSmart || rHistory.length < 2 || Math.random() < 0.35) return Math.floor(Math.random() * 4);
-    var counts = [0, 0, 0, 0];
-    rHistory.slice(-6).forEach(function (m) { counts[m]++; });
-    var fav = 0;
-    for (var i = 1; i < 4; i++) if (counts[i] > counts[fav]) fav = i;
-    var counters = [];
-    for (var c = 0; c < 4; c++) if (BEATS[c][fav]) counters.push(c);
+    var counts = [0, 0, 0, 0]; rHistory.slice(-6).forEach(function (m) { counts[m]++; });
+    var fav = 0; for (var i = 1; i < 4; i++) if (counts[i] > counts[fav]) fav = i;
+    var counters = []; for (var c = 0; c < 4; c++) if (BEATS[c][fav]) counters.push(c);
     return counters.length ? counters[Math.floor(Math.random() * counters.length)] : Math.floor(Math.random() * 4);
   }
   function rThrow(n) {
     if (rOver) return;
-    var c = rBotPick();
-    rHistory.push(n);
+    var c = rBotPick(); rHistory.push(n);
     var o = outcome(n, c), h = vsBlock(n, c, 'You', rSmart ? 'Adaptive Bot' : 'Classic Bot', o);
     if (o === 0) { sfx('draw'); h += '<p class="msg pop">Draw. Go again.</p>'; }
     else {
@@ -1514,14 +1459,14 @@
 
   /* ---------- REAL-TIME NETWORK (MQTT WSS + BroadcastChannel) ---------- */
   var BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
-  var brokerIdx = 0, mqttClient = null, netConnected = false, activeRoomTopic = null;
+  var brokerIdx = 0, mqttClient = null, netConnected = false, activeRoomTopic = null, activeWordTopic = null;
   var bc = null;
   try { bc = new BroadcastChannel(APP_NS); } catch (e) {}
 
   var TOPIC_CHAT = APP_NS + '/world-chat';
   var TOPIC_PRES = APP_NS + '/presence';
-  var TOPIC_QM = APP_NS + '/quickmatch';
   var TOPIC_ROOM_PREFIX = APP_NS + '/room/';
+  var TOPIC_WORD_PREFIX = APP_NS + '/word/';
 
   function setNetStatus(state, text) {
     $('net-dot').className = 'dot ' + state;
@@ -1558,8 +1503,8 @@
       netConnected = true;
       client.subscribe(TOPIC_CHAT);
       client.subscribe(TOPIC_PRES);
-      client.subscribe(TOPIC_QM);
       if (activeRoomTopic) client.subscribe(activeRoomTopic);
+      if (activeWordTopic) client.subscribe(activeWordTopic);
       sendPresence(true);
       lobbyUpdate();
     });
@@ -1569,27 +1514,24 @@
     client.on('message', function (topic, buf) { handleNetMessage(topic, buf.toString()); });
   }
 
-  if (bc) {
-    bc.onmessage = function (ev) { if (ev.data && ev.data.topic) handleNetMessage(ev.data.topic, ev.data.payload); };
-  }
+  if (bc) bc.onmessage = function (ev) { if (ev.data && ev.data.topic) handleNetMessage(ev.data.topic, ev.data.payload); };
 
   var seenMids = Object.create(null);
   function handleNetMessage(topic, raw) {
-    var msg;
-    try { msg = JSON.parse(raw); } catch (e) { return; }
+    var msg; try { msg = JSON.parse(raw); } catch (e) { return; }
     if (!msg || typeof msg !== 'object') return;
     if (msg._mid) { if (seenMids[msg._mid]) return; seenMids[msg._mid] = Date.now(); }
     if (topic === TOPIC_CHAT) onChatMsg(msg);
     else if (topic === TOPIC_PRES) onPresenceMsg(msg);
-    else if (topic === TOPIC_QM) onQuickMatchMsg(msg);
     else if (activeRoomTopic && topic === activeRoomTopic) onRoomMsg(msg);
+    else if (activeWordTopic && topic === activeWordTopic) onWordMsg(msg);
   }
 
   /* ---------- PRESENCE & WORLD CHAT ---------- */
   var onlinePeers = Object.create(null), chatMsgs = [], chatSeen = Object.create(null), lastChatSent = 0;
   try {
     var cachedChat = JSON.parse(localStorage.getItem('spps_chat_cache') || '[]');
-    if (Array.isArray(cachedChat)) cachedChat.slice(-25).forEach(function (m) { if (m && m.id && m.txt) { chatMsgs.push(m); chatSeen[m.id] = true; } });
+    if (Array.isArray(cachedChat)) cachedChat.slice(-25).forEach(function (m) { if (m && m.id && (m.txt || m.code)) { chatMsgs.push(m); chatSeen[m.id] = true; } });
   } catch (e) {}
 
   function sendPresence(askHistory) {
@@ -1620,9 +1562,10 @@
     var txt = String(item.txt || '').trim().slice(0, 240);
     var nm = cleanName(item.nm) || 'Player';
     var code = item.code ? cleanCode(item.code) : '';
+    var game = item.game === 'word' ? 'word' : 'spps';
     if (!txt && !code) return false;
     chatSeen[item.id] = true;
-    chatMsgs.push({ id: item.id, from: item.from || '', nm: nm, txt: txt, code: code, ts: Number(item.ts) || Date.now() });
+    chatMsgs.push({ id: item.id, from: item.from || '', nm: nm, txt: txt, code: code, game: game, ts: Number(item.ts) || Date.now() });
     chatMsgs.sort(function (a, b) { return a.ts - b.ts; });
     if (chatMsgs.length > 50) chatMsgs = chatMsgs.slice(-50);
     try { localStorage.setItem('spps_chat_cache', JSON.stringify(chatMsgs.slice(-25))); } catch (e) {}
@@ -1632,15 +1575,16 @@
   function renderChat(forceBottom) {
     var feed = $('wc-feed');
     var nearBottom = forceBottom || (feed.scrollHeight - feed.scrollTop - feed.clientHeight < 70);
-    if (!chatMsgs.length) {
-      feed.innerHTML = '<div class="chat-empty">No messages yet. Say hi or post a room invite to find a match!</div>';
-      return;
-    }
+    if (!chatMsgs.length) { feed.innerHTML = '<div class="chat-empty">No messages yet. Say hi or post a room invite to find a match!</div>'; return; }
     feed.innerHTML = chatMsgs.map(function (m) {
       var isMe = m.from === MY_ID, col = avatarColor(m.nm), letter = m.nm.charAt(0).toUpperCase() || 'P';
-      var inviteHtml = (m.code && m.code.length === 5)
-        ? '<div class="cinvite"><span>Room ' + esc(m.code) + '</span><button type="button" class="btn-xs" data-join-code="' + esc(m.code) + '">Join Match</button></div>'
-        : '';
+      var inviteHtml = '';
+      if (m.code && m.code.length === 5) {
+        var isWord = m.game === 'word';
+        inviteHtml = '<div class="cinvite' + (isWord ? ' word-inv' : '') + '">' +
+          '<span>' + (isWord ? 'Make a Word' : 'SPPS') + ' &bull; ' + esc(m.code) + '</span>' +
+          '<button type="button" class="btn-xs" data-join-game="' + (isWord ? 'word' : 'spps') + '" data-join-code="' + esc(m.code) + '">Join</button></div>';
+      }
       return '<div class="cmsg' + (isMe ? ' me' : '') + '">' +
         '<div class="cavatar" style="background:' + col + '">' + esc(letter) + '</div>' +
         '<div class="cbody">' +
@@ -1655,7 +1599,10 @@
     var btn = e.target.closest('[data-join-code]');
     if (!btn) return;
     var c = cleanCode(btn.getAttribute('data-join-code'));
-    if (c.length === 5) { $('code').value = c; show('lobby'); joinRoom(c); }
+    var g = btn.getAttribute('data-join-game');
+    if (c.length !== 5) return;
+    if (g === 'word') { $('w-code-in').value = c; show('word-join'); joinWordRoom(c); }
+    else { $('code').value = c; show('lobby'); joinRoom(c); }
   });
 
   function onChatMsg(msg) {
@@ -1665,17 +1612,16 @@
         else if (msg.item && msg.item.from !== MY_ID) { unreadChat++; updateUnreadBadge(); }
       }
     } else if (msg.t === 'hist' && msg.to === MY_ID && Array.isArray(msg.items)) {
-      var changed = false;
-      msg.items.forEach(function (it) { if (appendChatItem(it)) changed = true; });
+      var changed = false; msg.items.forEach(function (it) { if (appendChatItem(it)) changed = true; });
       if (changed && cur === 'chat') renderChat(false);
     }
   }
 
-  function sendChat(txt, inviteCode) {
+  function sendChat(txt, inviteCode, gameType) {
     var now = Date.now();
     if (!inviteCode && now - lastChatSent < 750) return;
     lastChatSent = now;
-    var item = { id: MY_ID + '_' + now + '_' + Math.random().toString(36).slice(2, 5), from: MY_ID, nm: getMyName(), txt: String(txt || '').trim().slice(0, 240), code: inviteCode || '', ts: now };
+    var item = { id: MY_ID + '_' + now + '_' + Math.random().toString(36).slice(2, 5), from: MY_ID, nm: getMyName(), txt: String(txt || '').trim().slice(0, 240), code: inviteCode || '', game: gameType || 'spps', ts: now };
     if (!item.txt && !item.code) return;
     appendChatItem(item);
     if (cur === 'chat') renderChat(true);
@@ -1687,138 +1633,70 @@
     var inp = $('wc-input'), v = inp.value.trim();
     if (!v) return;
     inp.value = '';
-    sendChat(v, '');
+    sendChat(v, '', 'spps');
     sfx('pick');
   });
 
-  /* ---------- QUICK MATCHMAKING ---------- */
-  var qmActive = false, qmTimer = null, qmSlowTimer = null;
-
-  function qmCancel() {
-    qmActive = false;
-    clearInterval(qmTimer);
-    clearTimeout(qmSlowTimer);
-  }
-  function qmStart() {
-    qmCancel();
-    leaveOnlineRoom(true);
-    qmActive = true;
-    $('qm-title').textContent = 'Finding an opponent...';
-    $('qm-hint').textContent = 'Matching you with another player online right now.';
-    show('quick');
-    function seek() {
-      if (!qmActive) return;
-      pub(TOPIC_QM, { t: 'qm_seek', id: MY_ID, nm: getMyName() });
-    }
-    seek();
-    qmTimer = setInterval(seek, 1500);
-    qmSlowTimer = setTimeout(function () {
-      if (qmActive) {
-        $('qm-title').textContent = 'Still searching...';
-        $('qm-hint').textContent = 'No one else is in Quick Match yet. Stay here, or Create a Room & post it in World Chat!';
-      }
-    }, 10000);
-  }
-  function onQuickMatchMsg(msg) {
-    if (!qmActive || !msg || msg._from === MY_ID) return;
-    if (msg.t === 'qm_seek' && msg.id && msg.id !== MY_ID) {
-      if (MY_ID < msg.id) {
-        qmCancel();
-        var code = genCode();
-        createRoom(code);
-        pub(TOPIC_QM, { t: 'qm_match', to: msg.id, id: MY_ID, code: code });
-      }
-    } else if (msg.t === 'qm_match' && msg.to === MY_ID && msg.code) {
-      qmCancel();
-      $('code').value = cleanCode(msg.code);
-      show('lobby');
-      joinRoom(msg.code);
-    }
-  }
-
-  /* ---------- ONLINE 1v1 MULTIPLAYER ---------- */
+  /* ---------- GAME 1: SPPS ONLINE 1v1 ---------- */
   var roomState = null, oNums = makePad($('o-pad'), oThrow), roomHeartbeat = null, joinTimeout = null, shareCooldown = null;
   function setLobbyStatus(t, err) { $('l-status').textContent = t || ''; $('l-status').className = 'status' + (err ? ' err' : ''); }
-  function lobbyUpdate() { $('join').disabled = false; }
+  function lobbyUpdate() { $('join').disabled = false; $('w-join-btn').disabled = false; }
 
   function subscribeRoom(code) {
     var topic = TOPIC_ROOM_PREFIX + code;
-    if (activeRoomTopic && activeRoomTopic !== topic && mqttClient && netConnected) {
-      try { mqttClient.unsubscribe(activeRoomTopic); } catch (e) {}
-    }
+    if (activeRoomTopic && activeRoomTopic !== topic && mqttClient && netConnected) { try { mqttClient.unsubscribe(activeRoomTopic); } catch (e) {} }
     activeRoomTopic = topic;
     if (mqttClient && netConnected) { try { mqttClient.subscribe(topic); } catch (e) {} }
   }
-
   function leaveOnlineRoom(silent) {
-    clearInterval(roomHeartbeat);
-    clearTimeout(joinTimeout);
-    clearTimeout(shareCooldown);
+    clearInterval(roomHeartbeat); clearTimeout(joinTimeout); clearTimeout(shareCooldown);
     if (roomState && !silent && activeRoomTopic) pub(activeRoomTopic, { t: 'leave', seat: roomState.seat, id: MY_ID });
     if (activeRoomTopic && mqttClient && netConnected) { try { mqttClient.unsubscribe(activeRoomTopic); } catch (e) {} }
-    activeRoomTopic = null;
-    roomState = null;
+    activeRoomTopic = null; roomState = null;
   }
-
-  function createRoom(forcedCode) {
-    leaveOnlineRoom(true);
-    var code = cleanCode(forcedCode) || genCode();
-    subscribeRoom(code);
+  function createRoom() {
+    leaveOnlineRoom(true); leaveWordRoom(true);
+    var code = genCode(); subscribeRoom(code);
     roomState = { code: code, seat: 'A', hostId: MY_ID, hostName: getMyName(), guestId: null, guestName: '', gen: 0, movesA: [], movesB: [], rematchA: 0, rematchB: 0, oppLastSeen: Date.now(), oppLeft: false, lastRenderedDone: 0 };
     $('o-code').textContent = code;
-    $('o-share-chat').disabled = false;
-    $('o-share-chat').textContent = 'Post to World Chat';
-    show('online');
-    renderOnline();
+    $('o-share-chat').disabled = false; $('o-share-chat').textContent = 'Post to World Chat';
+    show('online'); renderOnline();
     roomHeartbeat = setInterval(function () {
       if (!roomState || !activeRoomTopic) return;
       pub(activeRoomTopic, { t: 'host_hb', id: MY_ID, nm: getMyName(), guestId: roomState.guestId, gen: roomState.gen, movesA: roomState.movesA, movesB: roomState.movesB });
       checkOppTimeout();
     }, 2500);
   }
-
   function joinRoom(code) {
     code = cleanCode(code);
     if (code.length !== 5) { setLobbyStatus('Enter the 5-letter room code.', true); return; }
-    leaveOnlineRoom(true);
-    setLobbyStatus('Joining room ' + code + '...');
-    $('join').disabled = true;
-    subscribeRoom(code);
-
+    leaveOnlineRoom(true); leaveWordRoom(true);
+    setLobbyStatus('Joining SPPS room ' + code + '...');
+    $('join').disabled = true; subscribeRoom(code);
     roomState = { code: code, seat: 'B', connected: false, hostId: null, hostName: 'Host', guestId: MY_ID, guestName: getMyName(), gen: 0, movesA: [], movesB: [], rematchA: 0, rematchB: 0, oppLastSeen: Date.now(), oppLeft: false, lastRenderedDone: 0 };
-    function sendJoinPing() {
-      if (!roomState || roomState.connected || !activeRoomTopic) return;
-      pub(activeRoomTopic, { t: 'join', id: MY_ID, nm: getMyName() });
-    }
+    function sendJoinPing() { if (roomState && !roomState.connected && activeRoomTopic) pub(activeRoomTopic, { t: 'join', id: MY_ID, nm: getMyName() }); }
     sendJoinPing();
     roomHeartbeat = setInterval(function () {
       if (!roomState || !activeRoomTopic) return;
       if (!roomState.connected) sendJoinPing();
       else { pub(activeRoomTopic, { t: 'guest_hb', id: MY_ID, nm: getMyName(), gen: roomState.gen, movesB: roomState.movesB }); checkOppTimeout(); }
     }, 1500);
-
     joinTimeout = setTimeout(function () {
-      if (roomState && !roomState.connected) {
-        leaveOnlineRoom(true); lobbyUpdate();
-        setLobbyStatus('No active host found for code ' + code + '. Check the code or create a room.', true);
-      }
+      if (roomState && !roomState.connected) { leaveOnlineRoom(true); lobbyUpdate(); setLobbyStatus('No active host found for SPPS code ' + code + '.', true); }
     }, 6500);
   }
-
   function checkOppTimeout() {
     if (!roomState) return;
     var hasOpp = roomState.seat === 'A' ? !!roomState.guestId : roomState.connected;
     if (hasOpp && !roomState.oppLeft && Date.now() - roomState.oppLastSeen > 16000) { roomState.oppLeft = true; renderOnline(); }
   }
   function sanitizeMoves(arr) { return Array.isArray(arr) ? arr.map(Number).filter(function (x) { return x === 0 || x === 1 || x === 2 || x === 3; }) : []; }
-
   function onRoomMsg(msg) {
     if (!roomState || msg._from === MY_ID) return;
     if (roomState.seat === 'A') {
       if (msg.t === 'join') {
         if (!roomState.guestId || roomState.guestId === msg.id) {
-          roomState.guestId = msg.id; roomState.guestName = cleanName(msg.nm) || 'Player 2';
-          roomState.oppLastSeen = Date.now(); roomState.oppLeft = false;
+          roomState.guestId = msg.id; roomState.guestName = cleanName(msg.nm) || 'Player 2'; roomState.oppLastSeen = Date.now(); roomState.oppLeft = false;
           pub(activeRoomTopic, { t: 'welcome', to: msg.id, hostId: MY_ID, hostName: getMyName(), guestId: roomState.guestId, gen: roomState.gen, movesA: roomState.movesA, movesB: roomState.movesB });
           sfx('chat'); renderOnline();
         } else pub(activeRoomTopic, { t: 'full', to: msg.id });
@@ -1827,31 +1705,15 @@
       if (msg.id !== roomState.guestId) return;
       roomState.oppLastSeen = Date.now();
       if (msg.t === 'leave') { roomState.oppLeft = true; renderOnline(); }
-      else if ((msg.t === 'guest_hb' || msg.t === 'sync') && (msg.gen | 0) === roomState.gen) {
-        var mb = sanitizeMoves(msg.movesB || msg.moves);
-        if (mb.length > roomState.movesB.length) roomState.movesB = mb;
-        renderOnline();
-      } else if (msg.t === 'rematch') { roomState.rematchB = Math.max(roomState.rematchB, msg.nextGen | 0); maybeAdvanceRematch(); renderOnline(); }
+      else if ((msg.t === 'guest_hb' || msg.t === 'sync') && (msg.gen | 0) === roomState.gen) { var mb = sanitizeMoves(msg.movesB || msg.moves); if (mb.length > roomState.movesB.length) roomState.movesB = mb; renderOnline(); }
+      else if (msg.t === 'rematch') { roomState.rematchB = Math.max(roomState.rematchB, msg.nextGen | 0); maybeAdvanceRematch(); renderOnline(); }
     } else {
-      if (msg.t === 'full' && msg.to === MY_ID) {
-        var fullCode = roomState.code;
-        leaveOnlineRoom(true); lobbyUpdate();
-        setLobbyStatus('Room ' + fullCode + ' is already full (2/2 players).', true);
-        return;
-      }
+      if (msg.t === 'full' && msg.to === MY_ID) { var fc = roomState.code; leaveOnlineRoom(true); lobbyUpdate(); setLobbyStatus('Room ' + fc + ' is already full (2/2).', true); return; }
       if ((msg.t === 'welcome' && msg.to === MY_ID) || (msg.t === 'host_hb' && ((!roomState.connected && !msg.guestId) || msg.guestId === MY_ID))) {
-        if (!roomState.connected) {
-          roomState.connected = true; clearTimeout(joinTimeout); lobbyUpdate(); setLobbyStatus('');
-          $('o-code').textContent = roomState.code; show('online'); sfx('chat');
-        }
-        roomState.hostId = msg.hostId || msg.id;
-        roomState.hostName = cleanName(msg.hostName || msg.nm) || 'Host';
-        roomState.oppLastSeen = Date.now(); roomState.oppLeft = false;
-        if ((msg.gen | 0) > roomState.gen) {
-          roomState.gen = msg.gen | 0; roomState.movesA = sanitizeMoves(msg.movesA); roomState.movesB = sanitizeMoves(msg.movesB); roomState.lastRenderedDone = 0;
-        } else if ((msg.gen | 0) === roomState.gen) {
-          var ma = sanitizeMoves(msg.movesA); if (ma.length > roomState.movesA.length) roomState.movesA = ma;
-        }
+        if (!roomState.connected) { roomState.connected = true; clearTimeout(joinTimeout); lobbyUpdate(); setLobbyStatus(''); $('o-code').textContent = roomState.code; show('online'); sfx('chat'); }
+        roomState.hostId = msg.hostId || msg.id; roomState.hostName = cleanName(msg.hostName || msg.nm) || 'Host'; roomState.oppLastSeen = Date.now(); roomState.oppLeft = false;
+        if ((msg.gen | 0) > roomState.gen) { roomState.gen = msg.gen | 0; roomState.movesA = sanitizeMoves(msg.movesA); roomState.movesB = sanitizeMoves(msg.movesB); roomState.lastRenderedDone = 0; }
+        else if ((msg.gen | 0) === roomState.gen) { var ma = sanitizeMoves(msg.movesA); if (ma.length > roomState.movesA.length) roomState.movesA = ma; }
         renderOnline(); return;
       }
       if (!roomState.connected || msg.id !== roomState.hostId) return;
@@ -1861,54 +1723,34 @@
       else if (msg.t === 'rematch') { roomState.rematchA = Math.max(roomState.rematchA, msg.nextGen | 0); maybeAdvanceRematch(); renderOnline(); }
     }
   }
-
   function maybeAdvanceRematch() {
-    if (!roomState) return;
-    var next = roomState.gen + 1;
-    if (roomState.rematchA >= next && roomState.rematchB >= next) {
-      roomState.gen = next; roomState.movesA = []; roomState.movesB = []; roomState.lastRenderedDone = 0;
-    }
+    if (!roomState) return; var next = roomState.gen + 1;
+    if (roomState.rematchA >= next && roomState.rematchB >= next) { roomState.gen = next; roomState.movesA = []; roomState.movesB = []; roomState.lastRenderedDone = 0; }
   }
   function showOMsg(html) { $('o-msg').innerHTML = html; $('o-msg').hidden = false; $('o-play').hidden = true; }
-
   function renderOnline() {
     if (!roomState || cur !== 'online') return;
     if (roomState.oppLeft) { showOMsg('<p class="msg lose">Opponent left the room.</p><p class="hint">Leave the room to start a new match or open World Chat.</p>'); return; }
-    if (roomState.seat === 'A' && !roomState.guestId) {
-      showOMsg('<p class="msg"><span class="dot live" style="display:inline-block;margin-right:8px"></span>Waiting for opponent</p><p class="hint">Share code <strong>' + esc(roomState.code) + '</strong> with a friend, or tap <strong>Post to World Chat</strong> above.</p>');
-      return;
-    }
-    var myG = roomState.seat === 'A' ? roomState.rematchA : roomState.rematchB;
-    var oppG = roomState.seat === 'A' ? roomState.rematchB : roomState.rematchA;
-    var oppName = roomState.seat === 'A' ? roomState.guestName : roomState.hostName;
-
+    if (roomState.seat === 'A' && !roomState.guestId) { showOMsg('<p class="msg"><span class="dot live" style="display:inline-block;margin-right:8px"></span>Waiting for opponent</p><p class="hint">Share code <strong>' + esc(roomState.code) + '</strong> with a friend, or tap <strong>Post to World Chat</strong> above.</p>'); return; }
+    var myG = roomState.seat === 'A' ? roomState.rematchA : roomState.rematchB, oppG = roomState.seat === 'A' ? roomState.rematchB : roomState.rematchA, oppName = roomState.seat === 'A' ? roomState.guestName : roomState.hostName;
     if (oppG > roomState.gen && myG <= roomState.gen) {
       showOMsg('<p class="msg">' + esc(oppName) + ' wants a rematch!</p><button class="btn primary" id="o-accept">Accept Rematch</button>');
       $('o-accept').addEventListener('click', function () {
         if (!roomState) return;
         if (roomState.seat === 'A') roomState.rematchA = roomState.gen + 1; else roomState.rematchB = roomState.gen + 1;
-        pub(activeRoomTopic, { t: 'rematch', id: MY_ID, nextGen: roomState.gen + 1 });
-        maybeAdvanceRematch(); renderOnline();
-      });
-      return;
+        pub(activeRoomTopic, { t: 'rematch', id: MY_ID, nextGen: roomState.gen + 1 }); maybeAdvanceRematch(); renderOnline();
+      }); return;
     }
     if (myG > roomState.gen && oppG <= roomState.gen) { showOMsg('<p class="msg">Rematch requested.</p><p class="hint">Waiting for ' + esc(oppName) + ' to accept...</p>'); return; }
-
     $('o-msg').hidden = true; $('o-play').hidden = false;
     var hA = roomState.movesA, hB = roomState.movesB, done = Math.min(hA.length, hB.length), sA = 0, sB = 0;
     for (var i = 0; i < done; i++) { var r = outcome(hA[i], hB[i]); if (r > 0) sA++; else if (r < 0) sB++; }
-    var myH = roomState.seat === 'A' ? hA : hB, oppH = roomState.seat === 'A' ? hB : hA;
-    var myS = roomState.seat === 'A' ? sA : sB, oppS = roomState.seat === 'A' ? sB : sA;
+    var myH = roomState.seat === 'A' ? hA : hB, oppH = roomState.seat === 'A' ? hB : hA, myS = roomState.seat === 'A' ? sA : sB, oppS = roomState.seat === 'A' ? sB : sA;
     var over = myS >= TARGET || oppS >= TARGET, pending = myH.length > done;
-
-    $('o-lab-me').textContent = getMyName() + ' (You)';
-    $('o-lab-opp').textContent = oppName;
-    $('o-me').textContent = myS; $('o-opp').textContent = oppS;
-    $('o-round').textContent = over ? 'Final' : 'Round ' + (done + 1);
-    renderPips($('o-pips-me'), myS, 'on-me');
-    renderPips($('o-pips-opp'), oppS, 'on-them');
+    $('o-lab-me').textContent = getMyName() + ' (You)'; $('o-lab-opp').textContent = oppName;
+    $('o-me').textContent = myS; $('o-opp').textContent = oppS; $('o-round').textContent = over ? 'Final' : 'Round ' + (done + 1);
+    renderPips($('o-pips-me'), myS, 'on-me'); renderPips($('o-pips-opp'), oppS, 'on-them');
     setPad(oNums, pending || over, pending ? myH[myH.length - 1] : -1);
-
     var h = '';
     if (done > 0) {
       var k = done - 1, m = myH[k], t = oppH[k], o = outcome(m, t);
@@ -1917,104 +1759,555 @@
       if (o === 0) h += '<p class="msg pop">Draw. Go again.</p>';
       else h += '<p class="msg ' + (o > 0 ? 'win' : 'lose') + ' pop">' + (o > 0 ? beatLine(m, t) + ' You score!' : beatLine(t, m) + ' ' + esc(oppName) + ' scores.') + '</p>';
     } else h += '<p class="msg">Match started!</p>';
-
-    if (over) h += '<p class="hint">' + (myS > oppS ? 'You won the match ' + myS + '–' + oppS + '!' : esc(oppName) + ' won ' + oppS + '–' + myS + '.') + '</p><button class="btn primary" id="o-rematch">Request Rematch</button>';
+    if (over) h += '<p class="hint">' + (myS > oppS ? 'You won ' + myS + '–' + oppS + '!' : esc(oppName) + ' won ' + oppS + '–' + myS + '.') + '</p><button class="btn primary" id="o-rematch">Request Rematch</button>';
     else if (pending) h += '<p class="hint">Move locked in! Waiting for ' + esc(oppName) + '...</p>';
     else if (oppH.length > done) h += '<p class="hint">' + esc(oppName) + ' picked a move. Your turn!</p>';
     else h += '<p class="hint">Pick your move secretly. Both reveal together.</p>';
-
     $('o-result').innerHTML = h;
     var rm = $('o-rematch');
     if (rm) rm.addEventListener('click', function () {
       if (!roomState) return;
       if (roomState.seat === 'A') roomState.rematchA = roomState.gen + 1; else roomState.rematchB = roomState.gen + 1;
-      pub(activeRoomTopic, { t: 'rematch', id: MY_ID, nextGen: roomState.gen + 1 });
-      maybeAdvanceRematch(); renderOnline();
+      pub(activeRoomTopic, { t: 'rematch', id: MY_ID, nextGen: roomState.gen + 1 }); maybeAdvanceRematch(); renderOnline();
     });
   }
-
   function oThrow(n) {
-    if (!roomState || roomState.oppLeft) return;
-    if (roomState.seat === 'A' && !roomState.guestId) return;
-    var hA = roomState.movesA, hB = roomState.movesB, done = Math.min(hA.length, hB.length);
-    var myH = roomState.seat === 'A' ? hA : hB, sA = 0, sB = 0;
+    if (!roomState || roomState.oppLeft || (roomState.seat === 'A' && !roomState.guestId)) return;
+    var hA = roomState.movesA, hB = roomState.movesB, done = Math.min(hA.length, hB.length), myH = roomState.seat === 'A' ? hA : hB, sA = 0, sB = 0;
     for (var i = 0; i < done; i++) { var r = outcome(hA[i], hB[i]); if (r > 0) sA++; else if (r < 0) sB++; }
     if (sA >= TARGET || sB >= TARGET || myH.length > done) return;
-    sfx('pick'); myH.push(n);
-    pub(activeRoomTopic, { t: 'sync', id: MY_ID, gen: roomState.gen, moves: myH });
-    renderOnline();
+    sfx('pick'); myH.push(n); pub(activeRoomTopic, { t: 'sync', id: MY_ID, gen: roomState.gen, moves: myH }); renderOnline();
   }
 
-  /* ---------- WIRING & EVENTS ---------- */
-  $('btn-muttayi').addEventListener('click', function () {
-    qmCancel();
-    if (cur === 'online') leaveOnlineRoom(false);
-    show('support');
-  });
-  $('m-quick').addEventListener('click', qmStart);
-  $('m-create').addEventListener('click', function () { createRoom(); });
-  $('m-join').addEventListener('click', function () { setLobbyStatus(''); lobbyUpdate(); show('lobby'); setTimeout(function () { $('code').focus(); }, 60); });
-  $('m-robot').addEventListener('click', function () { rReset(); show('robot'); });
-  $('fab-chat').addEventListener('click', function () { show('chat'); });
+  /* ==================== GAME 2: MAKE A WORD (2-5 PLAYERS) ==================== */
+  var BOT_WORDS = {
+    A:'apple,ant,arrow,anchor,angel,actor,apron,album,atlas,amber'.split(','),
+    B:'banana,bread,bridge,butter,basket,beach,blade,bottle,branch,breeze'.split(','),
+    C:'camera,candle,castle,chair,cloud,coffee,cookie,copper,corner,crown'.split(','),
+    D:'dance,desert,diamond,doctor,dollar,dolphin,dragon,dream,drawer,drum'.split(','),
+    E:'eagle,earth,echo,elbow,eleven,ember,emerald,engine,enigma,envelope'.split(','),
+    F:'falcon,family,feather,fence,filter,finger,flame,flower,forest,future'.split(','),
+    G:'galaxy,garden,garlic,gentle,ghost,giant,guitar,glacier,globe,golden'.split(','),
+    H:'hammer,harbor,harvest,hazard,helmet,hero,hollow,honey,horizon,hunter'.split(','),
+    I:'iceberg,icicle,idea,igloo,image,impact,income,index,insect,island'.split(','),
+    J:'jacket,jaguar,jasmine,jelly,jewel,jigsaw,jockey,journal,journey,jungle'.split(','),
+    K:'kangaroo,kettle,keyhole,kingdom,kitchen,kitten,knight,koala,kayak,kernel'.split(','),
+    L:'ladder,lantern,laptop,laugh,lavender,leader,lemon,leopard,library,lizard'.split(','),
+    M:'magnet,mango,marble,market,meadow,melody,memory,mirror,monkey,mountain'.split(','),
+    N:'napkin,nature,needle,nephew,network,nickel,night,nimbus,noodle,notebook'.split(','),
+    O:'oasis,object,ocean,octane,octopus,olive,onion,opal,orange,orchard'.split(','),
+    P:'paddle,palace,panda,paper,parade,parcel,parrot,peach,pebble,pencil'.split(','),
+    Q:'quail,quart,quartz,queen,quest,quick,quiet,quill,quilt,quiver'.split(','),
+    R:'rabbit,radar,radio,rainbow,raisin,ranger,raven,ribbon,rocket,rubber'.split(','),
+    S:'saddle,safari,sailor,salmon,sandal,saturn,school,screen,shadow,silver'.split(','),
+    T:'tablet,tackle,talent,target,teapot,temple,tennis,thread,ticket,tiger'.split(','),
+    U:'umbrella,umpire,uncle,unicorn,uniform,union,unique,unit,universe,uranium'.split(','),
+    V:'vacuum,valley,vanilla,vector,velvet,vendor,vessel,victor,violet,violin'.split(','),
+    W:'waffle,wallet,walnut,wander,wealth,weapon,weather,whale,whisper,window'.split(','),
+    X:'xenon,xerox,xylem,xylophone,xebec,xeric'.split(','),
+    Y:'yacht,yam,yard,yarn,yawn,year,yeast,yellow,yogurt,youth'.split(','),
+    Z:'zebra,zenith,zero,zest,zigzag,zinc,zipper,zodiac,zombie,zone'.split(',')
+  };
+  var BOT_NAMES = ['LexiBot', 'WordyAI', 'SpellBot', 'ChainBot'];
 
-  $('qm-cancel').addEventListener('click', function () { qmCancel(); show('menu'); });
-  $('qm-create').addEventListener('click', function () { qmCancel(); createRoom(); });
-  $('qm-robot').addEventListener('click', function () { qmCancel(); rReset(); show('robot'); });
+  (function () {
+    var g = $('w-letter-grid');
+    for (var i = 65; i <= 90; i++) {
+      var ch = String.fromCharCode(i);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'lkey'; b.textContent = ch; b.dataset.l = ch;
+      b.addEventListener('click', function () { wPickFirstLetter(this.dataset.l); });
+      g.appendChild(b);
+    }
+  })();
 
-  [].slice.call(document.querySelectorAll('[data-back]')).forEach(function (b) {
-    b.addEventListener('click', function () {
-      qmCancel();
-      if (cur === 'online') leaveOnlineRoom(false);
-      show('menu');
+  var wState = null, wHostTick = null, wClientTick = null, wBotTimer = null, wJoinTimeout = null, wShareCooldown = null;
+  var wDictCache = Object.create(null);
+
+  function setWJoinStatus(t, err) { $('w-join-status').textContent = t || ''; $('w-join-status').className = 'status' + (err ? ' err' : ''); }
+
+  function subscribeWordRoom(code) {
+    var topic = TOPIC_WORD_PREFIX + code;
+    if (activeWordTopic && activeWordTopic !== topic && mqttClient && netConnected) { try { mqttClient.unsubscribe(activeWordTopic); } catch (e) {} }
+    activeWordTopic = topic;
+    if (mqttClient && netConnected) { try { mqttClient.subscribe(topic); } catch (e) {} }
+  }
+
+  function leaveWordRoom(silent) {
+    clearInterval(wHostTick); clearInterval(wClientTick); clearTimeout(wBotTimer); clearTimeout(wJoinTimeout); clearTimeout(wShareCooldown);
+    if (wState && !silent && activeWordTopic) pub(activeWordTopic, { t: wState.isHost ? 'w_host_left' : 'w_leave', id: MY_ID });
+    if (activeWordTopic && mqttClient && netConnected) { try { mqttClient.unsubscribe(activeWordTopic); } catch (e) {} }
+    activeWordTopic = null; wState = null;
+  }
+
+  function createWordRoom(withBotsOnly) {
+    leaveOnlineRoom(true); leaveWordRoom(true);
+    var code = genCode();
+    subscribeWordRoom(code);
+    var players = [{ id: MY_ID, nm: getMyName(), lives: 3, score: 0, alive: true, isBot: false, lastSeen: Date.now() }];
+    if (withBotsOnly) {
+      for (var i = 0; i < 3; i++) players.push({ id: 'bot_' + i, nm: BOT_NAMES[i], lives: 3, score: 0, alive: true, isBot: true, lastSeen: Date.now() });
+    }
+    wState = {
+      isHost: true, soloBots: !!withBotsOnly, code: code, turnSec: 20,
+      phase: withBotsOnly ? 'pick_letter' : 'lobby', players: players, turnIdx: 0, reqLetter: '',
+      turnSeq: 1, turnTimeLeft: 20, chain: [], used: [],
+      notice: withBotsOnly ? 'Choose the starting letter!' : 'Waiting for players (2–5)...',
+      winner: null, lastTurnSoundSeq: 0, localRemaining: 20
+    };
+    $('w-code').textContent = code;
+    $('w-share-chat').disabled = false; $('w-share-chat').textContent = 'Post to World Chat';
+    show('word'); renderWordView();
+    if (!withBotsOnly) wBroadcastState();
+    wStartHostTicker();
+  }
+
+  function joinWordRoom(code) {
+    code = cleanCode(code);
+    if (code.length !== 5) { setWJoinStatus('Enter the 5-letter room code.', true); return; }
+    leaveOnlineRoom(true); leaveWordRoom(true);
+    setWJoinStatus('Joining Make a Word room ' + code + '...');
+    $('w-join-btn').disabled = true; subscribeWordRoom(code);
+
+    wState = {
+      isHost: false, connected: false, soloBots: false, code: code, turnSec: 20, phase: 'lobby',
+      players: [], turnIdx: 0, reqLetter: '', turnSeq: 0, turnTimeLeft: 20, localRemaining: 20,
+      chain: [], used: [], notice: '', winner: null, hostLeft: false, lastTurnSoundSeq: 0
+    };
+
+    function sendWJoin() { if (wState && !wState.connected && activeWordTopic) pub(activeWordTopic, { t: 'w_join', id: MY_ID, nm: getMyName() }); }
+    sendWJoin();
+    wClientTick = setInterval(function () {
+      if (!wState || !activeWordTopic) return;
+      if (!wState.connected) sendWJoin();
+      else {
+        pub(activeWordTopic, { t: 'w_hb', id: MY_ID, nm: getMyName() });
+        if (wState.phase === 'playing' && wState.localRemaining > 0) {
+          wState.localRemaining = Math.max(0, wState.localRemaining - 1);
+          updateWordTimerBar();
+        }
+      }
+    }, 1000);
+
+    wJoinTimeout = setTimeout(function () {
+      if (wState && !wState.connected) { leaveWordRoom(true); lobbyUpdate(); setWJoinStatus('No active Make a Word room found for code ' + code + '.', true); }
+    }, 6500);
+  }
+
+  function wBroadcastState() {
+    if (!wState || !wState.isHost || !activeWordTopic || wState.soloBots) return;
+    pub(activeWordTopic, {
+      t: 'w_state', code: wState.code, turnSec: wState.turnSec, phase: wState.phase,
+      players: wState.players.map(function (p) { return { id: p.id, nm: p.nm, lives: p.lives, score: p.score, alive: p.alive, isBot: p.isBot }; }),
+      turnIdx: wState.turnIdx, reqLetter: wState.reqLetter, turnSeq: wState.turnSeq, turnTimeLeft: wState.localRemaining,
+      chain: wState.chain.slice(-18), used: wState.used, notice: wState.notice, winner: wState.winner
+    });
+  }
+
+  function wStartHostTicker() {
+    clearInterval(wHostTick);
+    var hbCounter = 0;
+    wHostTick = setInterval(function () {
+      if (!wState || !wState.isHost) return;
+      hbCounter++;
+      var now = Date.now();
+      if (!wState.soloBots) {
+        var changed = false;
+        for (var i = wState.players.length - 1; i >= 1; i--) {
+          var p = wState.players[i];
+          if (!p.isBot && now - p.lastSeen > 17000) {
+            if (wState.phase === 'lobby') { wState.players.splice(i, 1); changed = true; }
+            else if (p.alive) { p.alive = false; p.lives = 0; wState.notice = p.nm + ' disconnected!'; changed = true; if (wState.turnIdx === i) wAdvanceTurn(true); }
+          }
+        }
+        if (changed) { wCheckWinner(); wBroadcastState(); renderWordView(); }
+      }
+      if (wState.phase === 'playing') {
+        wState.localRemaining = Math.max(0, wState.localRemaining - 1);
+        updateWordTimerBar();
+        if (wState.localRemaining <= 0) wHandleTimeout();
+      }
+      if (hbCounter % 3 === 0) wBroadcastState();
+    }, 1000);
+  }
+
+  function wAdvanceTurn(keepOrFreshLetter) {
+    if (!wState) return;
+    var aliveCount = wState.players.filter(function (p) { return p.alive; }).length;
+    if (aliveCount <= 1) { wCheckWinner(); return; }
+    var n = wState.players.length;
+    for (var step = 1; step <= n; step++) {
+      var idx = (wState.turnIdx + step) % n;
+      if (wState.players[idx].alive) { wState.turnIdx = idx; break; }
+    }
+    if (keepOrFreshLetter) {
+      var friendly = 'ABCDEFGHLMNOPRSTW';
+      wState.reqLetter = friendly.charAt(Math.floor(Math.random() * friendly.length));
+    }
+    wState.turnSeq++;
+    wState.localRemaining = wState.turnSec;
+    wScheduleBotTurn();
+  }
+
+  function wCheckWinner() {
+    if (!wState || wState.phase === 'lobby' || wState.phase === 'gameover') return false;
+    var alive = wState.players.filter(function (p) { return p.alive; });
+    if (alive.length <= 1) {
+      wState.phase = 'gameover';
+      wState.winner = alive[0] || wState.players.slice().sort(function (a, b) { return b.score - a.score; })[0];
+      clearTimeout(wBotTimer);
+      return true;
+    }
+    return false;
+  }
+
+  function wHandleTimeout() {
+    if (!wState || !wState.isHost || wState.phase !== 'playing') return;
+    var p = wState.players[wState.turnIdx];
+    if (p && p.alive) {
+      p.lives = Math.max(0, p.lives - 1);
+      if (p.lives === 0) { p.alive = false; wState.notice = p.nm + ' ran out of time & was eliminated!'; }
+      else wState.notice = p.nm + ' ran out of time! (-1 \u2764\uFE0F)';
+      sfx('lose');
+    }
+    if (!wCheckWinner()) wAdvanceTurn(true);
+    wBroadcastState(); renderWordView();
+  }
+
+  function wScheduleBotTurn() {
+    clearTimeout(wBotTimer);
+    if (!wState || !wState.isHost || wState.phase !== 'playing') return;
+    var p = wState.players[wState.turnIdx];
+    if (!p || !p.isBot || !p.alive) return;
+    var delay = 1400 + Math.floor(Math.random() * 1600);
+    wBotTimer = setTimeout(function () {
+      if (!wState || wState.phase !== 'playing') return;
+      var curP = wState.players[wState.turnIdx];
+      if (!curP || curP.id !== p.id) return;
+      var list = BOT_WORDS[wState.reqLetter] || [];
+      var avail = list.filter(function (w) { return wState.used.indexOf(w.toUpperCase()) === -1; });
+      if (avail.length > 0) wAcceptWord(curP, avail[Math.floor(Math.random() * avail.length)].toUpperCase());
+    }, delay);
+  }
+
+  function wAcceptWord(player, wordUpper) {
+    if (!wState || !wState.isHost || wState.phase !== 'playing') return;
+    var pts = wordUpper.length * 10;
+    player.score += pts;
+    wState.used.push(wordUpper);
+    wState.chain.push({ word: wordUpper, by: player.nm });
+    wState.reqLetter = wordUpper.charAt(wordUpper.length - 1);
+    wState.notice = player.nm + ' played ' + wordUpper + ' (+' + pts + ')';
+    sfx('win');
+    wAdvanceTurn(false);
+    wBroadcastState(); renderWordView();
+  }
+
+  function wPickFirstLetter(letter) {
+    letter = String(letter || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 1);
+    if (!letter || !wState || wState.phase !== 'pick_letter') return;
+    var starter = wState.players[wState.turnIdx];
+    if (!starter || starter.id !== MY_ID) return;
+    sfx('pick');
+    if (wState.isHost) {
+      wState.reqLetter = letter; wState.phase = 'playing'; wState.turnSeq++; wState.localRemaining = wState.turnSec;
+      wState.notice = starter.nm + ' chose "' + letter + '"! Complete a word starting with ' + letter + '.';
+      wBroadcastState(); renderWordView();
+    } else pub(activeWordTopic, { t: 'w_pick_letter', id: MY_ID, letter: letter });
+  }
+
+  function onWordMsg(msg) {
+    if (!wState || msg._from === MY_ID) return;
+    if (wState.isHost) {
+      if (msg.t === 'w_join') {
+        var existing = wState.players.filter(function (p) { return p.id === msg.id; })[0];
+        if (existing) { existing.nm = cleanName(msg.nm) || existing.nm; existing.lastSeen = Date.now(); wBroadcastState(); renderWordView(); return; }
+        if (wState.phase !== 'lobby') { pub(activeWordTopic, { t: 'w_err', to: msg.id, msg: 'Match already started!' }); return; }
+        if (wState.players.length >= 5) { pub(activeWordTopic, { t: 'w_err', to: msg.id, msg: 'Room is full (5/5 players).' }); return; }
+        wState.players.push({ id: msg.id, nm: cleanName(msg.nm) || 'Player', lives: 3, score: 0, alive: true, isBot: false, lastSeen: Date.now() });
+        sfx('chat'); wBroadcastState(); renderWordView();
+      } else if (msg.t === 'w_hb') {
+        var hp = wState.players.filter(function (p) { return p.id === msg.id; })[0];
+        if (hp) hp.lastSeen = Date.now();
+      } else if (msg.t === 'w_leave') {
+        var idx = -1;
+        for (var i = 0; i < wState.players.length; i++) if (wState.players[i].id === msg.id) { idx = i; break; }
+        if (idx > 0) {
+          if (wState.phase === 'lobby') wState.players.splice(idx, 1);
+          else if (wState.players[idx].alive) {
+            wState.players[idx].alive = false; wState.players[idx].lives = 0;
+            wState.notice = wState.players[idx].nm + ' left the room.';
+            if (wState.turnIdx === idx) wAdvanceTurn(true);
+            wCheckWinner();
+          }
+          wBroadcastState(); renderWordView();
+        }
+      } else if (msg.t === 'w_pick_letter' && wState.phase === 'pick_letter') {
+        var st = wState.players[wState.turnIdx];
+        if (st && st.id === msg.id && /^[A-Z]$/.test(msg.letter)) {
+          wState.reqLetter = msg.letter; wState.phase = 'playing'; wState.turnSeq++; wState.localRemaining = wState.turnSec;
+          wState.notice = st.nm + ' chose "' + msg.letter + '"!';
+          wBroadcastState(); renderWordView();
+        }
+      } else if (msg.t === 'w_submit' && wState.phase === 'playing') {
+        var curP = wState.players[wState.turnIdx];
+        var w = String(msg.word || '').toUpperCase().replace(/[^A-Z]/g, '');
+        if (curP && curP.id === msg.id && msg.turnSeq === wState.turnSeq && w.length >= 2 && w.charAt(0) === wState.reqLetter && wState.used.indexOf(w) === -1) {
+          wAcceptWord(curP, w);
+        }
+      }
+    } else {
+      if (msg.t === 'w_err' && msg.to === MY_ID) { leaveWordRoom(true); lobbyUpdate(); setWJoinStatus(msg.msg || 'Could not join room.', true); return; }
+      if (msg.t === 'w_host_left') { wState.hostLeft = true; renderWordView(); return; }
+      if (msg.t === 'w_state') {
+        var amIn = Array.isArray(msg.players) && msg.players.some(function (p) { return p.id === MY_ID; });
+        if (!wState.connected && amIn) { wState.connected = true; clearTimeout(wJoinTimeout); lobbyUpdate(); setWJoinStatus(''); $('w-code').textContent = wState.code; show('word'); sfx('chat'); }
+        if (!wState.connected) return;
+        wState.turnSec = msg.turnSec || 20; wState.phase = msg.phase; wState.players = msg.players || [];
+        wState.turnIdx = msg.turnIdx | 0; wState.reqLetter = msg.reqLetter || '';
+        if ((msg.turnSeq | 0) !== wState.turnSeq) { wState.turnSeq = msg.turnSeq | 0; wState.localRemaining = msg.turnTimeLeft | 0; }
+        else if (Math.abs((msg.turnTimeLeft | 0) - wState.localRemaining) > 2) wState.localRemaining = msg.turnTimeLeft | 0;
+        wState.chain = msg.chain || []; wState.used = msg.used || []; wState.notice = msg.notice || ''; wState.winner = msg.winner || null;
+        renderWordView();
+      }
+    }
+  }
+
+  function updateWordTimerBar() {
+    if (!wState) return;
+    var pct = wState.turnSec > 0 ? Math.max(0, Math.min(100, (wState.localRemaining / wState.turnSec) * 100)) : 0;
+    $('w-timer-text').textContent = wState.localRemaining + 's';
+    var fill = $('w-timer-fill');
+    fill.style.width = pct + '%';
+    fill.classList.toggle('low', wState.localRemaining <= 5);
+  }
+
+  function renderChainHtml(chain) {
+    if (!chain || !chain.length) return '<span class="hint" style="font-size:0.82rem">No words played yet—be the first!</span>';
+    return chain.slice(-12).map(function (c) {
+      var w = c.word;
+      return '<span class="word-chip">' + esc(w.slice(0, -1)) + '<span class="last-char">' + esc(w.slice(-1)) + '</span></span>';
+    }).join('');
+  }
+
+  function renderWordView() {
+    if (!wState || cur !== 'word') return;
+    if (wState.hostLeft) {
+      $('w-lobby-panel').hidden = false; $('w-pick-panel').hidden = true; $('w-play-panel').hidden = true; $('w-over-panel').hidden = true;
+      $('w-host-controls').hidden = true; $('w-guest-wait').hidden = true; $('w-lobby-msg').textContent = 'Host ended the room.'; return;
+    }
+    $('w-codebar').hidden = wState.soloBots || wState.phase !== 'lobby';
+    $('w-room-pill').textContent = wState.players.length + '/5 Players';
+    $('w-players').innerHTML = wState.players.map(function (p, i) {
+      var isTurn = (wState.phase === 'playing' || wState.phase === 'pick_letter') && i === wState.turnIdx;
+      var hearts = ''; for (var h = 0; h < 3; h++) hearts += h < p.lives ? '\u2764\uFE0F' : '\uD83E\uDD0D';
+      return '<div class="pseat' + (isTurn ? ' turn' : '') + (!p.alive ? ' dead' : '') + '">' +
+        '<div class="pseat-name">' + esc(p.nm) + (p.id === MY_ID ? ' (You)' : '') + '</div>' +
+        '<div class="pseat-meta"><span class="hearts">' + hearts + '</span><span>' + p.score + ' pts</span></div></div>';
+    }).join('');
+
+    $('w-lobby-panel').hidden = wState.phase !== 'lobby';
+    $('w-pick-panel').hidden = wState.phase !== 'pick_letter';
+    $('w-play-panel').hidden = wState.phase !== 'playing';
+    $('w-over-panel').hidden = wState.phase !== 'gameover';
+
+    if (wState.phase === 'lobby') {
+      $('w-lobby-msg').textContent = wState.players.length < 2 ? 'Waiting for players (need 2–5)...' : (wState.players.length + ' players ready!');
+      $('w-host-controls').hidden = !wState.isHost; $('w-guest-wait').hidden = wState.isHost;
+      if (wState.isHost) {
+        $('w-add-bot').disabled = wState.players.length >= 5;
+        $('w-start-btn').disabled = wState.players.length < 2;
+        $('w-start-btn').textContent = wState.players.length < 2 ? 'Start Match (Need 2+)' : ('Start Match (' + wState.players.length + ' Players)');
+      }
+    } else if (wState.phase === 'pick_letter') {
+      var starter = wState.players[wState.turnIdx], isMyPick = starter && starter.id === MY_ID;
+      $('w-pick-title').textContent = isMyPick ? 'Choose the Starting Letter!' : ('Waiting for ' + (starter ? starter.nm : 'Host') + '...');
+      $('w-pick-hint').textContent = isMyPick ? 'Pick any letter below—then complete the first word starting with it.' : 'They are selecting the opening letter for Round 1.';
+      $('w-letter-grid').hidden = !isMyPick; $('w-rand-letter').hidden = !isMyPick;
+    } else if (wState.phase === 'playing') {
+      var curP = wState.players[wState.turnIdx], myTurn = curP && curP.id === MY_ID;
+      $('w-turn-label').textContent = myTurn ? 'YOUR TURN!' : ((curP ? curP.nm : 'Player') + '\'s turn');
+      $('w-req-letter').textContent = wState.reqLetter; $('w-prefix').textContent = wState.reqLetter;
+      $('w-status-line').textContent = wState.notice || ('Make a word starting with ' + wState.reqLetter);
+      $('w-chain').innerHTML = renderChainHtml(wState.chain);
+      updateWordTimerBar();
+      var inp = $('w-word-in'), btn = $('w-submit-btn');
+      inp.disabled = !myTurn; btn.disabled = !myTurn;
+      inp.placeholder = myTurn ? ('Word starting with ' + wState.reqLetter + '...') : ('Waiting for ' + (curP ? curP.nm : 'player') + '...');
+      if (myTurn && wState.lastTurnSoundSeq !== wState.turnSeq) {
+        wState.lastTurnSoundSeq = wState.turnSeq; $('w-err').textContent = ''; inp.value = ''; sfx('chat');
+        setTimeout(function () { if (cur === 'word' && !inp.disabled) inp.focus(); }, 60);
+      }
+    } else if (wState.phase === 'gameover') {
+      var winName = wState.winner ? wState.winner.nm : 'Nobody';
+      $('w-win-title').textContent = (wState.winner && wState.winner.id === MY_ID) ? 'You Won! \uD83C\uDFC6' : (winName + ' Won! \uD83C\uDFC6');
+      $('w-win-sub').textContent = 'Total words chained: ' + wState.chain.length + (wState.winner ? (' \u2022 Top score: ' + wState.winner.score + ' pts') : '');
+      $('w-over-chain').innerHTML = renderChainHtml(wState.chain);
+      $('w-again-btn').hidden = !wState.isHost;
+      sfx('win');
+    }
+  }
+
+  function checkEnglishWord(wordLower) {
+    if (wDictCache[wordLower] !== undefined) return Promise.resolve(wDictCache[wordLower]);
+    var first = wordLower.charAt(0).toUpperCase();
+    if (BOT_WORDS[first] && BOT_WORDS[first].indexOf(wordLower) !== -1) { wDictCache[wordLower] = true; return Promise.resolve(true); }
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 2800) : null;
+    return fetch('https://api.datamuse.com/words?sp=' + encodeURIComponent(wordLower) + '&max=1', ctrl ? { signal: ctrl.signal } : {})
+      .then(function (r) { if (!r.ok) throw new Error('dm'); return r.json(); })
+      .then(function (arr) {
+        if (timer) clearTimeout(timer);
+        var ok = Array.isArray(arr) && arr.length > 0 && String(arr[0].word || '').toLowerCase() === wordLower;
+        wDictCache[wordLower] = ok; return ok;
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        return fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(wordLower))
+          .then(function (r2) { var ok = r2.ok; wDictCache[wordLower] = ok; return ok; })
+          .catch(function () { return /[aeiouy]/.test(wordLower); });
+      });
+  }
+
+  function showWordErr(msg) {
+    $('w-err').textContent = msg;
+    var f = $('w-form'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); sfx('lose');
+  }
+
+  $('w-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!wState || wState.phase !== 'playing') return;
+    var curP = wState.players[wState.turnIdx];
+    if (!curP || curP.id !== MY_ID) return;
+    var raw = $('w-word-in').value.trim().toUpperCase();
+    if (!/^[A-Z]+$/.test(raw)) { showWordErr('Use letters A–Z only!'); return; }
+    if (raw.length < 2) { showWordErr('Word must be at least 2 letters!'); return; }
+    if (raw.charAt(0) !== wState.reqLetter) { showWordErr('Must start with "' + wState.reqLetter + '"!'); return; }
+    if (wState.used.indexOf(raw) !== -1) { showWordErr('"' + raw + '" was already used!'); return; }
+    var seqAtSubmit = wState.turnSeq;
+    $('w-err').textContent = ''; $('w-submit-btn').disabled = true; $('w-submit-btn').textContent = '...';
+    checkEnglishWord(raw.toLowerCase()).then(function (valid) {
+      $('w-submit-btn').textContent = 'Go';
+      if (!wState || wState.phase !== 'playing' || wState.turnSeq !== seqAtSubmit) return;
+      $('w-submit-btn').disabled = false;
+      if (!valid) { showWordErr('"' + raw + '" is not a valid English word!'); $('w-word-in').focus(); return; }
+      $('w-word-in').value = '';
+      if (wState.isHost) wAcceptWord(curP, raw);
+      else pub(activeWordTopic, { t: 'w_submit', id: MY_ID, word: raw, turnSeq: seqAtSubmit });
     });
   });
 
+  [].slice.call($('w-timer-seg').querySelectorAll('button')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!wState || !wState.isHost || wState.phase !== 'lobby') return;
+      [].slice.call($('w-timer-seg').querySelectorAll('button')).forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      wState.turnSec = Number(b.getAttribute('data-sec')) || 20; wState.localRemaining = wState.turnSec;
+      wBroadcastState();
+    });
+  });
+  $('w-add-bot').addEventListener('click', function () {
+    if (!wState || !wState.isHost || wState.phase !== 'lobby' || wState.players.length >= 5) return;
+    var botIdx = wState.players.filter(function (p) { return p.isBot; }).length;
+    wState.players.push({ id: 'bot_' + Date.now() + '_' + botIdx, nm: BOT_NAMES[botIdx % BOT_NAMES.length], lives: 3, score: 0, alive: true, isBot: true, lastSeen: Date.now() });
+    sfx('pick'); wBroadcastState(); renderWordView();
+  });
+  $('w-start-btn').addEventListener('click', function () {
+    if (!wState || !wState.isHost || wState.players.length < 2) return;
+    wState.phase = 'pick_letter'; wState.turnIdx = 0; wState.reqLetter = ''; wState.chain = []; wState.used = [];
+    wState.players.forEach(function (p) { p.lives = 3; p.score = 0; p.alive = true; });
+    wState.notice = 'Pick a starting letter!'; sfx('pick'); wBroadcastState(); renderWordView();
+  });
+  $('w-rand-letter').addEventListener('click', function () {
+    var friendly = 'ABCDEFGHLMNOPRSTW'; wPickFirstLetter(friendly.charAt(Math.floor(Math.random() * friendly.length)));
+  });
+  $('w-again-btn').addEventListener('click', function () {
+    if (!wState || !wState.isHost) return;
+    wState.phase = 'pick_letter'; wState.turnIdx = 0; wState.reqLetter = ''; wState.chain = []; wState.used = []; wState.winner = null;
+    wState.players.forEach(function (p) { p.lives = 3; p.score = 0; p.alive = true; });
+    wBroadcastState(); renderWordView();
+  });
+
+  /* ---------- NAVIGATION & BUTTON WIRING ---------- */
+  $('go-spps').addEventListener('click', function () { show('spps'); });
+  $('go-word').addEventListener('click', function () { show('word-menu'); });
+  [].slice.call(document.querySelectorAll('[data-home]')).forEach(function (b) { b.addEventListener('click', function () { show('menu'); }); });
+
+  $('m-create').addEventListener('click', createRoom);
+  $('m-join').addEventListener('click', function () { setLobbyStatus(''); lobbyUpdate(); show('lobby'); setTimeout(function () { $('code').focus(); }, 60); });
+  $('m-robot').addEventListener('click', function () { rReset(); show('robot'); });
+  $('spps-join-back').addEventListener('click', function () { show('spps'); });
+  $('o-leave').addEventListener('click', function () { leaveOnlineRoom(false); show('spps'); });
+  $('r-back').addEventListener('click', function () { show('spps'); });
   $('join').addEventListener('click', function () { joinRoom($('code').value); });
   $('code').addEventListener('input', function () { this.value = cleanCode(this.value); });
   $('code').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('join').click(); });
 
   $('o-copy').addEventListener('click', function () {
-    if (!roomState) return;
-    var b = this;
+    if (!roomState) return; var b = this;
     try { navigator.clipboard.writeText(roomState.code).then(function () { b.textContent = 'Copied!'; setTimeout(function () { b.textContent = 'Copy Code'; }, 1500); }); } catch (e) {}
   });
   $('o-link').addEventListener('click', function () {
-    if (!roomState) return;
-    var b = this, url = window.location.origin + window.location.pathname + '?room=' + roomState.code;
+    if (!roomState) return; var b = this, url = window.location.origin + window.location.pathname + '?room=' + roomState.code;
     try { navigator.clipboard.writeText(url).then(function () { b.textContent = 'Link Copied!'; setTimeout(function () { b.textContent = 'Copy Link'; }, 1500); }); } catch (e) {}
   });
   $('o-share-chat').addEventListener('click', function () {
-    if (!roomState) return;
-    var b = this;
-    sendChat('Looking for a 1v1 match! Tap to join:', roomState.code);
+    if (!roomState) return; var b = this;
+    sendChat('SPPS 1v1 challenge! Tap Join:', roomState.code, 'spps');
     b.textContent = 'Posted!'; b.disabled = true; sfx('pick');
-    clearTimeout(shareCooldown);
-    shareCooldown = setTimeout(function () { b.textContent = 'Post to World Chat'; b.disabled = false; }, 10000);
+    clearTimeout(shareCooldown); shareCooldown = setTimeout(function () { b.textContent = 'Post to World Chat'; b.disabled = false; }, 10000);
   });
+
+  $('w-create').addEventListener('click', function () { createWordRoom(false); });
+  $('w-solo-bots').addEventListener('click', function () { createWordRoom(true); });
+  $('w-join-open').addEventListener('click', function () { setWJoinStatus(''); lobbyUpdate(); show('word-join'); setTimeout(function () { $('w-code-in').focus(); }, 60); });
+  $('w-join-back').addEventListener('click', function () { show('word-menu'); });
+  $('w-join-btn').addEventListener('click', function () { joinWordRoom($('w-code-in').value); });
+  $('w-code-in').addEventListener('input', function () { this.value = cleanCode(this.value); });
+  $('w-code-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('w-join-btn').click(); });
+  $('w-leave').addEventListener('click', function () { leaveWordRoom(false); show('word-menu'); });
+  $('w-over-leave').addEventListener('click', function () { leaveWordRoom(false); show('word-menu'); });
+  $('w-copy').addEventListener('click', function () {
+    if (!wState) return; var b = this;
+    try { navigator.clipboard.writeText(wState.code).then(function () { b.textContent = 'Copied!'; setTimeout(function () { b.textContent = 'Copy Code'; }, 1500); }); } catch (e) {}
+  });
+  $('w-link').addEventListener('click', function () {
+    if (!wState) return; var b = this, url = window.location.origin + window.location.pathname + '?word=' + wState.code;
+    try { navigator.clipboard.writeText(url).then(function () { b.textContent = 'Link Copied!'; setTimeout(function () { b.textContent = 'Copy Link'; }, 1500); }); } catch (e) {}
+  });
+  $('w-share-chat').addEventListener('click', function () {
+    if (!wState) return; var b = this;
+    sendChat('Join my Make a Word room (2–5 players)!', wState.code, 'word');
+    b.textContent = 'Posted!'; b.disabled = true; sfx('pick');
+    clearTimeout(wShareCooldown); wShareCooldown = setTimeout(function () { b.textContent = 'Post to World Chat'; b.disabled = false; }, 10000);
+  });
+
+  $('btn-muttayi').addEventListener('click', function () {
+    if (cur === 'online') leaveOnlineRoom(false);
+    if (cur === 'word') leaveWordRoom(false);
+    show('support');
+  });
+  $('fab-chat').addEventListener('click', function () { show('chat'); });
+  $('chat-back').addEventListener('click', function () { show(prevScreen || 'menu'); });
+  $('support-back').addEventListener('click', function () { show(prevScreen || 'menu'); });
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !$('modal-rules').hidden) { $('modal-rules').hidden = true; return; }
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
     var k = e.key;
-    if (k >= '1' && k <= '4') {
-      if (cur === 'robot') rThrow(+k - 1);
-      else if (cur === 'online') oThrow(+k - 1);
-    }
+    if (k >= '1' && k <= '4') { if (cur === 'robot') rThrow(+k - 1); else if (cur === 'online') oThrow(+k - 1); }
   });
 
   window.addEventListener('pagehide', function () {
-    qmCancel();
     if (roomState) leaveOnlineRoom(false);
+    if (wState) leaveWordRoom(false);
   });
 
   try {
     var params = new URLSearchParams(window.location.search);
-    var urlCode = cleanCode(params.get('room'));
-    if (urlCode.length === 5) {
-      $('code').value = urlCode;
-      show('lobby');
-      setLobbyStatus('Room ' + urlCode + ' is ready—enter your name and tap Join Room!');
-    }
+    var urlSpps = cleanCode(params.get('room')), urlWord = cleanCode(params.get('word'));
+    if (urlWord.length === 5) { $('w-code-in').value = urlWord; show('word-join'); setWJoinStatus('Make a Word room ' + urlWord + ' is ready—tap Join Room!'); }
+    else if (urlSpps.length === 5) { $('code').value = urlSpps; show('lobby'); setLobbyStatus('SPPS room ' + urlSpps + ' is ready—tap Join Room!'); }
   } catch (e) {}
 
   connectMQTT();
